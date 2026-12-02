@@ -795,7 +795,7 @@
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavenderSurface dark:bg-midnightElevated text-periwinkle dark:text-periwinkle-light text-xs font-semibold mb-1.5">
             <i data-lucide="database" class="w-3.5 h-3.5"></i>
-            <span>Histórico Completo, Simulados & Backup Local</span>
+            <span>Histórico Completo, Simulados & Backup Local • <strong id="app-version-badge">v2.4</strong></span>
           </span>
           <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white">Banco de Questões, Simulados & Dados</h2>
         </div>
@@ -1085,7 +1085,9 @@
        APPLICATION LOGIC
   ========================================================== -->
   <script>
-    const STORAGE_KEY = 'nimykss_active_ecosystem_v2';
+    const APP_VERSION = 'v2.4';
+    const STORAGE_KEY = 'nimykss_study_lab_db';
+    const LEGACY_STORAGE_KEYS = ['nimykss_active_ecosystem_v2', 'nimykss_active_ecosystem_v1'];
     const DAY_MS = 86400000;
 
     function isoDaysFromNow(days) {
@@ -1093,6 +1095,7 @@
     }
 
     const defaultState = {
+      schemaVersion: 2,
       theme: 'light',
       weeklyGoal: 25,
       weeklyDone: 0,
@@ -1192,10 +1195,40 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        // Migrate automatically from previous storage keys without losing user data
+        if (!raw) {
+          for (const legacyKey of LEGACY_STORAGE_KEYS) {
+            const legacyRaw = localStorage.getItem(legacyKey);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              break;
+            }
+          }
+        }
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
-        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+        const base = JSON.parse(JSON.stringify(defaultState));
+
+        // Merge safely preserving all user arrays and ensuring new fields exist
+        const merged = {
+          ...base,
+          ...parsed,
+          schemaVersion: 2,
+          subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
+          exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+          simulations: Array.isArray(parsed.simulations) ? parsed.simulations : [],
+          triggers: Array.isArray(parsed.triggers) ? parsed.triggers : [],
+          exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [],
+          trackSteps: base.trackSteps.map(defStep => {
+            const savedStep = Array.isArray(parsed.trackSteps)
+              ? parsed.trackSteps.find(s => s.tagKey === defStep.tagKey)
+              : null;
+            return savedStep ? { ...defStep, ...savedStep, completedBook: Number(savedStep.completedBook || 0) } : defStep;
+          })
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        return merged;
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
@@ -1203,6 +1236,7 @@
 
     function saveState() {
       try {
+        appState.schemaVersion = 2;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
         showToast('Erro ao salvar no navegador.', 'error');
@@ -1210,7 +1244,7 @@
     }
 
     function resetEntireAppToClean() {
-      localStorage.removeItem('nimykss_active_ecosystem_v1');
+      LEGACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
       localStorage.removeItem(STORAGE_KEY);
       appState = JSON.parse(JSON.stringify(defaultState));
       saveState();
@@ -1520,6 +1554,23 @@
         const defaultWeight = scaleVal === '100' ? (100 / count) : (10 / count);
         const wFormatted = Number.isInteger(defaultWeight) ? defaultWeight : Number(defaultWeight.toFixed(2));
         const lines = [];
+        for (let i = 1; i <= count; i++) {
+          lines.push(`Q${i} | Questão ${i} do Simulado | | Resolver no tablet | peso: ${wFormatted}`);
+        }
+        document.getElementById('session-paste-area').value = lines.join('\n');
+        document.getElementById('queue-preview-count').textContent = `${count} questões de simulado prontas`;
+      } else {
+        const count = Math.min(50, Math.max(1, parseInt(document.getElementById('session-quick-count').value || '6', 10)));
+        const listName = document.getElementById('session-list-name').value || 'Lista';
+        const lines = [];
+        for (let i = 1; i <= count; i++) {
+          lines.push(`Q${i} | ${listName} — Questão ${i} | | Resolver no tablet`);
+        }
+        document.getElementById('session-paste-area').value = lines.join('\n');
+        document.getElementById('queue-preview-count').textContent = `${count} questões prontas na fila`;
+      }
+    }
+
     function buildListOrSimPrompt() {
       const subId = document.getElementById('session-subject-select').value;
       const sub = appState.subjects.find(s => s.id === subId);
@@ -2229,6 +2280,13 @@
           nextReviewAt: isoDaysFromNow(2)
         });
         showToast(`Trava registrada! +3 exercícios de reforço adicionados ao Degrau 0${step.stepNumber}.`, 'info');
+      }
+      saveState();
+      renderLevelingTrack();
+      renderDashboard();
+      lucide.createIcons();
+    }
+
     function copyStepPromptOnly(tagKey) {
       const step = appState.trackSteps.find(s => s.tagKey === tagKey);
       if (!step) return;
@@ -2864,6 +2922,8 @@
     }
 
     window.onload = function() {
+      const verBadge = document.getElementById('app-version-badge');
+      if (verBadge) verBadge.textContent = APP_VERSION;
       applyTheme();
       populateSubjectSelects();
       renderDashboard();
