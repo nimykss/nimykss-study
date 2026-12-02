@@ -479,10 +479,16 @@
               <span class="w-6 h-6 rounded-full bg-periwinkle text-white flex items-center justify-center text-xs">2</span>
               <span id="extractor-heading-label">Extrator de Lista via NotebookLM (Sem digitar à mão)</span>
             </div>
-            <button id="btn-copy-lm-extractor" onclick="copyListExtractorPromptAndOpenLM()" class="px-3.5 py-2 rounded-xl bg-periwinkle text-white text-xs font-bold flex items-center gap-1.5 hover:bg-periwinkle-dark transition self-start">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span id="btn-copy-lm-extractor-text">Copiar Prompt Extrator & Abrir LM</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-1.5 self-start">
+              <button id="btn-copy-lm-only" onclick="copyListExtractorPromptOnly()" class="px-3 py-2 rounded-xl bg-lavenderSurface dark:bg-midnightElevated text-periwinkle dark:text-periwinkle-light border border-periwinkle/25 text-xs font-bold flex items-center gap-1.5 hover:bg-periwinkle hover:text-white transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Só Copiar Prompt</span>
+              </button>
+              <button id="btn-copy-lm-extractor" onclick="copyListExtractorPromptAndOpenLM()" class="px-3.5 py-2 rounded-xl bg-periwinkle text-white text-xs font-bold flex items-center gap-1.5 hover:bg-periwinkle-dark transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="btn-copy-lm-extractor-text">Copiar & Abrir LM</span>
+              </button>
+            </div>
           </div>
 
           <p id="extractor-helper-text" class="text-xs text-[#68637A] dark:text-[#9E99B8] leading-relaxed">
@@ -1484,7 +1490,7 @@
         fieldsList.classList.add('hidden');
         fieldsExam.classList.remove('hidden');
         extractorHeading.textContent = 'Gerar Simulado Inédito no NotebookLM';
-        extractorBtnText.textContent = 'Copiar Prompt Simulado & Abrir LM';
+        extractorBtnText.textContent = 'Copiar & Abrir LM';
         extractorHelper.textContent = 'Copie o prompt para o NotebookLM gerar um simulado inédito baseado no seu material de aula e cole as questões aqui (com pesos opcionais).';
         startBtnLabel.textContent = 'Iniciar Simulado no Tablet';
       } else {
@@ -1493,7 +1499,7 @@
         fieldsExam.classList.add('hidden');
         fieldsList.classList.remove('hidden');
         extractorHeading.textContent = 'Extrator de Lista via NotebookLM (Sem digitar à mão)';
-        extractorBtnText.textContent = 'Copiar Prompt Extrator & Abrir LM';
+        extractorBtnText.textContent = 'Copiar & Abrir LM';
         extractorHelper.textContent = 'Jogue o PDF da lista no seu caderno do NotebookLM, cole o prompt gerado pelo botão acima e cole a resposta aqui embaixo para montar a fila com enunciados e tags.';
         startBtnLabel.textContent = 'Iniciar Sessão no Tablet';
       }
@@ -1512,23 +1518,7 @@
         const defaultWeight = scaleVal === '100' ? (100 / count) : (10 / count);
         const wFormatted = Number.isInteger(defaultWeight) ? defaultWeight : Number(defaultWeight.toFixed(2));
         const lines = [];
-        for (let i = 1; i <= count; i++) {
-          lines.push(`Q${i} | Questão de Prova | geral | Resolver questão ${i} do simulado no tablet | peso: ${wFormatted}`);
-        }
-        document.getElementById('session-paste-area').value = lines.join('\n');
-        document.getElementById('queue-preview-count').textContent = `${count} questões de simulado prontas`;
-      } else {
-        const count = Math.min(50, Math.max(1, parseInt(document.getElementById('session-quick-count').value || '6', 10)));
-        const lines = [];
-        for (let i = 1; i <= count; i++) {
-          lines.push(`Q${i} | Resolução no tablet | geral | Questão ${i} da lista`);
-        }
-        document.getElementById('session-paste-area').value = lines.join('\n');
-        document.getElementById('queue-preview-count').textContent = `${count} questões prontas na fila`;
-      }
-    }
-
-    function copyListExtractorPromptAndOpenLM() {
+    function buildListOrSimPrompt() {
       const subId = document.getElementById('session-subject-select').value;
       const sub = appState.subjects.find(s => s.id === subId);
 
@@ -1544,13 +1534,29 @@
           ? `Foque EXCLUSIVAMENTE nos seguintes assuntos pedidos para esta prova (${examTarget}): ${userScope}.`
           : `Identifique nos materiais/ementa da disciplina quais são os assuntos correspondentes à avaliação "${examTarget}" e monte o simulado apenas com esse conteúdo. ${syllabusCtx}`;
 
-        const prompt = `Atue como professor universitário de ${sub ? sub.name : 'Exatas'}. Crie um simulado inédito chamado "${simTitle}" (foco: ${examTarget}) baseado nos materiais deste caderno, com ${qCount} questões discursivas progressivas somando ${scaleLabel}. ${scopeInstruction} NÃO forneça as respostas agora. Formate cada questão EXATAMENTE em uma linha no padrão: Número | Tópico | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Enunciado completo | peso: X.X`;
-        copyTextToClipboard(prompt, 'Prompt de Simulado copiado! Abrindo NotebookLM...');
+        return {
+          sub,
+          prompt: `Atue como professor universitário de ${sub ? sub.name : 'Exatas'}. Crie um simulado inédito chamado "${simTitle}" (foco: ${examTarget}) baseado nos materiais deste caderno, com ${qCount} questões discursivas progressivas somando ${scaleLabel}. ${scopeInstruction} NÃO forneça as respostas agora. Formate cada questão EXATAMENTE em uma linha no padrão: Número | Tópico | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Enunciado completo | peso: X.X`
+        };
       } else {
         const listName = document.getElementById('session-list-name').value || 'Lista de Exercícios';
-        const prompt = `Extraia todas as questões da "${listName}" (${sub ? sub.name : ''}) que anexei neste caderno e devolva APENAS uma linha por questão neste formato exato: Número | Tópico da Matéria | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Resumo curto do enunciado. Sem introduções ou comentários.`;
-        copyTextToClipboard(prompt, 'Prompt Extrator copiado! Abrindo NotebookLM...');
+        return {
+          sub,
+          prompt: `Extraia todas as questões da "${listName}" (${sub ? sub.name : ''}) que anexei neste caderno e devolva APENAS uma linha por questão neste formato exato: Número | Tópico da Matéria | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Resumo curto do enunciado. Sem introduções ou comentários.`
+        };
       }
+    }
+
+    function copyListExtractorPromptOnly() {
+      const { prompt } = buildListOrSimPrompt();
+      const label = sessionSetupMode === 'exam' ? 'Prompt de Simulado copiado!' : 'Prompt Extrator copiado!';
+      copyTextToClipboard(prompt, label);
+    }
+
+    function copyListExtractorPromptAndOpenLM() {
+      const { sub, prompt } = buildListOrSimPrompt();
+      const label = sessionSetupMode === 'exam' ? 'Prompt de Simulado copiado! Abrindo NotebookLM...' : 'Prompt Extrator copiado! Abrindo NotebookLM...';
+      copyTextToClipboard(prompt, label);
       window.open(sub && sub.notebookLmUrl ? sub.notebookLmUrl : 'https://notebooklm.google.com/', '_blank', 'noopener');
     }
 
@@ -2125,9 +2131,13 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button onclick="copyStepPromptOnly('${step.tagKey}')" class="px-3 py-2 rounded-xl bg-creamBg dark:bg-midnightElevated border border-borderWarm dark:border-borderNight hover:border-periwinkle text-periwinkle dark:text-periwinkle-light text-xs font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copiar Prompt</span>
+                  </button>
                   <button onclick="copyStepPromptAndOpenLM('${step.tagKey}')" class="px-3.5 py-2 rounded-xl bg-lavenderMist dark:bg-midnightElevated hover:bg-periwinkle hover:text-white text-periwinkle dark:text-periwinkle-light text-xs font-bold transition flex items-center gap-1.5">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    <span>Treinar no NotebookLM</span>
+                    <span>Abrir no LM</span>
                   </button>
                 </div>
               </div>
@@ -2197,10 +2207,10 @@
           nextReviewAt: isoDaysFromNow(2)
         });
         showToast(`Trava registrada! +3 exercícios de reforço adicionados ao Degrau 0${step.stepNumber}.`, 'info');
-      }
-      saveState();
-      renderLevelingTrack();
-      renderDashboard();
+    function copyStepPromptOnly(tagKey) {
+      const step = appState.trackSteps.find(s => s.tagKey === tagKey);
+      if (!step) return;
+      copyTextToClipboard(step.lmPrompt, 'Prompt do capítulo copiado!');
     }
 
     function copyStepPromptAndOpenLM(tagKey) {
