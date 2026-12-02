@@ -101,7 +101,7 @@
       </div>
       <div class="min-w-0">
         <div class="font-extrabold text-base tracking-tight leading-tight">Nimykss</div>
-        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.1</span></div>
+        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.3</span></div>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
@@ -121,7 +121,7 @@
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-lg tracking-tight leading-none">Nimykss</div>
-          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.1</span></div>
+          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.3</span></div>
         </div>
       </div>
 
@@ -213,7 +213,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & DEFAULT CLEAN SCHEMA
     // =========================================================================
-    const APP_VERSION = 'v2.9.1';
+    const APP_VERSION = 'v2.9.3';
     const STORAGE_KEY = 'nimykss_study_lab_db';
     const LEGACY_KEYS = ['nimykss_active_ecosystem_v2', 'nimykss_active_ecosystem_v1'];
 
@@ -300,7 +300,7 @@
 
     function createEmptyState() {
       return {
-        schemaVersion: 2.91,
+        schemaVersion: 2.93,
         theme: 'dark',
         activeTab: 'dashboard',
         selectedSubjectId: null,
@@ -346,7 +346,7 @@
         const merged = {
           ...base,
           ...parsed,
-          schemaVersion: 2.91,
+          schemaVersion: 2.93,
           subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
           exams: Array.isArray(parsed.exams) ? parsed.exams : [],
           exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [],
@@ -461,6 +461,16 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function normalizeCompareStr(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function normalizeLatexText(raw) {
@@ -661,7 +671,6 @@
             } else if (gabMatch) {
               solution = gabMatch[1].replace(/^\*+/, '').trim();
             } else {
-              // Also extract Gabarito if NotebookLM put it in the same column without a pipe
               const inlineGab = col.split(/\*{0,2}(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)\s*:\*{0,2}\s*/i);
               let mainCol = inlineGab[0].trim();
               if (inlineGab.length > 1) {
@@ -735,7 +744,7 @@
     }
 
     // =========================================================================
-    // 5. PROMPT GENERATORS (NOTEBOOKLM)
+    // 5. PROMPT GENERATORS & TOPIC TRIGGER MATCHER
     // =========================================================================
     function buildListExtractorPrompt(subjectName, mode) {
       const tipo = mode === 'simulado' ? 'um simulado inédito de prova com 5 questões (cada uma dividida em itens (a) e (b), totalizando 10 sub-questões)' : 'os exercícios da lista';
@@ -775,6 +784,45 @@ Referência do livro: ${step.bookRef}.
 Foco para destravar: ${step.focus}.
 
 Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases Matemáticas) com gabarito comentado passo a passo em LaTeX ($...$), apontando as armadilhas mais comuns de sinal, fatoração ou domínio.`;
+    }
+
+    function getMatchingTriggersForItem(item, sess) {
+      if (!item || !Array.isArray(state.triggers) || state.triggers.length === 0) return [];
+
+      const stopWords = new Set(['para', 'com', 'dos', 'das', 'uma', 'uns', 'umas', 'tipo', 'pela', 'pelo', 'sobre', 'geral']);
+      const getStems = (normStr) => normStr
+        .split(' ')
+        .filter(w => w.length >= 4 && !stopWords.has(w))
+        .map(w => w.slice(0, 5));
+
+      const normItemTopic = normalizeCompareStr(item.topic);
+      const itemStems = getStems(normItemTopic);
+
+      const itemStepObj = state.trackSteps.find(s => s.id === item.stepId);
+      const normItemStep = itemStepObj ? normalizeCompareStr(itemStepObj.shortLabel) : '';
+
+      return state.triggers.filter(t => {
+        const normTrgTopic = normalizeCompareStr(t.topic);
+        const normTrgStep = normalizeCompareStr(t.stepLabel);
+
+        // 1. Match by question topic tag (exact, substring, or shared word stem e.g. equacao/equacoes, exponencial/exponenciais)
+        if (normItemTopic && normTrgTopic && normTrgTopic !== 'geral') {
+          if (normItemTopic.includes(normTrgTopic) || normTrgTopic.includes(normItemTopic)) {
+            return true;
+          }
+          const trgStems = getStems(normTrgTopic);
+          if (itemStems.some(st => trgStems.includes(st))) {
+            return true;
+          }
+        }
+
+        // 2. Match triggers created manually in Strategy tab for this base step
+        if (normTrgTopic && normTrgTopic === normTrgStep && normItemStep && normTrgStep === normItemStep) {
+          return true;
+        }
+
+        return false;
+      });
     }
 
     // =========================================================================
@@ -1317,10 +1365,16 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       });
     }
 
-    function deleteExerciseGroup(listTitle, subjectName) {
+    function deleteExerciseGroup(encodedListTitle, encodedSubjectName) {
+      const listTitle = decodeURIComponent(encodedListTitle || '');
+      const subjectName = decodeURIComponent(encodedSubjectName || '');
       const key = `del_grp_${subjectName}_${listTitle}`;
       confirmTwoClick(key, () => {
-        state.exercises = state.exercises.filter(e => !(e.listTitle === listTitle && e.subjectName === subjectName));
+        state.exercises = state.exercises.filter(e => {
+          const itemTitle = e.listTitle || 'Lista Geral';
+          const itemSubject = e.subjectName || 'Matéria Geral';
+          return !(itemTitle === listTitle && itemSubject === subjectName);
+        });
         saveState();
         showToast(`Lista "${listTitle}" excluída.`);
         render();
@@ -1816,14 +1870,15 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 ${listEntries.map(([lTitle, items]) => {
                   const ok = items.filter(i => i.status === 'correct').length;
                   const pct = Math.round((ok / items.length) * 100);
-                  const delKey = `del_grp_${subject.name}_${lTitle}`;
+                  const subNameSafe = subject.name || 'Matéria Geral';
+                  const delKey = `del_grp_${subNameSafe}_${lTitle}`;
                   return `
                     <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
                       <div class="min-w-0">
                         <div class="font-bold text-sm break-words">${escapeHTML(lTitle)}</div>
                         <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">${ok}/${items.length} sem trava (${pct}% autonomia)</div>
                       </div>
-                      <button onclick="deleteExerciseGroup('${escapeHTML(lTitle).replace(/'/g, "\\'")}', '${escapeHTML(subject.name).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 transition">
+                      <button onclick="deleteExerciseGroup('${encodeURIComponent(lTitle)}', '${encodeURIComponent(subNameSafe)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 transition">
                         ${pendingDeleteKey === delKey ? 'Clique p/ confirmar' : 'Excluir Lista'}
                       </button>
                     </div>
@@ -2181,6 +2236,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       if (!item) return '';
 
       const { grade10 } = computeSessionGrade(sess);
+      const matchingTriggers = getMatchingTriggersForItem(item, sess);
 
       return `
         <div class="space-y-4">
@@ -2377,21 +2433,55 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
-            <!-- Right Column: Surgical Support (Clean Buttons Only) -->
+            <!-- Right Column: Surgical Support + 1-Line Topic Tips -->
             <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 flex flex-col justify-between gap-5 min-w-0">
-              <div class="space-y-3">
+              <div class="space-y-3.5">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-2xl bg-pink-500/15 text-pink-500 flex items-center justify-center font-extrabold shrink-0">
                     ✦
                   </div>
                   <div>
                     <h3 class="font-extrabold text-sm">Apoio Cirúrgico de Destravamento</h3>
-                    <p class="text-xs text-neutral-500 dark:text-neutral-400">Copie o prompt exato desta questão sem poluir a tela.</p>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400">Dicas rápidas do tópico e prompt cirúrgico.</p>
                   </div>
                 </div>
 
+                <!-- 1-Line Tips for this Topic -->
+                <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/90 border border-pink-200/70 dark:border-purple-500/20 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-600 dark:text-pink-300">
+                      💡 Dicas de 1 Linha (${matchingTriggers.length})
+                    </span>
+                    <span class="text-[10px] font-mono text-neutral-400 truncate max-w-[130px]" title="${escapeHTML(item.topic)}">
+                      ${escapeHTML(item.topic)}
+                    </span>
+                  </div>
+
+                  ${matchingTriggers.length === 0 ? `
+                    <p class="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+                      Nenhuma dica salva para <strong>${escapeHTML(item.topic)}</strong> ainda. Ao registrar um erro neste assunto, sua dica aparecerá aqui automaticamente.
+                    </p>
+                  ` : `
+                    <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                      ${matchingTriggers.map(t => `
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-pastel-darkCard border border-pink-200/60 dark:border-purple-500/15 space-y-1">
+                          <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[10px] font-mono font-bold text-purple-500 truncate">${escapeHTML(t.topic || t.stepLabel)}</span>
+                            <button type="button" onclick="copyToClipboard('${escapeHTML(t.rule).replace(/'/g, "\\'")}', 'Dica copiada!')" class="text-[10px] font-semibold text-neutral-400 hover:text-pink-500 shrink-0">
+                              Copiar
+                            </button>
+                          </div>
+                          <div class="text-xs font-semibold leading-snug text-neutral-800 dark:text-neutral-100 break-words">
+                            ${escapeHTML(normalizeLatexText(t.rule))}
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `}
+                </div>
+
                 <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                  Travou em algum passo? Use os botões abaixo para copiar o pedido cirúrgico ao <strong>NotebookLM</strong> ou consultar suas notas teóricas no <strong>Obsidian</strong>.
+                  Ainda travada? Copie o pedido cirúrgico ao <strong>NotebookLM</strong> ou abra seu guia no <strong>Obsidian</strong>.
                 </p>
               </div>
 
@@ -2617,8 +2707,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
     function renderDatabaseView() {
       const groups = {};
       state.exercises.forEach(ex => {
-        const key = `${ex.subjectName}|||${ex.listTitle}`;
-        if (!groups[key]) groups[key] = { subjectName: ex.subjectName, listTitle: ex.listTitle, items: [] };
+        const subNameSafe = ex.subjectName || 'Matéria Geral';
+        const listTitleSafe = ex.listTitle || 'Lista Geral';
+        const key = `${subNameSafe}|||${listTitleSafe}`;
+        if (!groups[key]) groups[key] = { subjectName: subNameSafe, listTitle: listTitleSafe, items: [] };
         groups[key].items.push(ex);
       });
       const groupList = Object.values(groups);
@@ -2674,7 +2766,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                           <span class="text-xs font-bold text-pink-500">${escapeHTML(grp.subjectName)}</span>
                           <h3 class="font-extrabold text-sm break-words">${escapeHTML(grp.listTitle)}</h3>
                         </div>
-                        <button onclick="deleteExerciseGroup('${escapeHTML(grp.listTitle).replace(/'/g, "\\'")}', '${escapeHTML(grp.subjectName).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">
+                        <button onclick="deleteExerciseGroup('${encodeURIComponent(grp.listTitle)}', '${encodeURIComponent(grp.subjectName)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">
                           ${pendingDeleteKey === delGrpKey ? 'Clique p/ confirmar' : 'Excluir Lista Inteira'}
                         </button>
                       </div>
