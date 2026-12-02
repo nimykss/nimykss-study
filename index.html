@@ -30,10 +30,11 @@
               redSoft: '#ffe4e6',
               purple: '#a78bfa',
               purpleSoft: '#ede9fe',
-              cream: '#faf7f2',
-              darkBg: '#13111c',
-              darkCard: '#1c1829',
-              darkElevated: '#252036',
+              cream: '#faf6f8',
+              lightSub: '#f6eff4',
+              darkBg: '#14101c',
+              darkCard: '#1d1729',
+              darkElevated: '#261f36',
             }
           }
         }
@@ -59,7 +60,6 @@
     .katex {
       font-size: 1.06em;
     }
-    /* Custom subtle scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -68,51 +68,51 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(167, 139, 250, 0.25);
+      background: rgba(244, 114, 182, 0.28);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(167, 139, 250, 0.45);
+      background: rgba(167, 139, 250, 0.48);
     }
     input[type="date"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
-      opacity: 0.7;
+      opacity: 0.75;
     }
     .dark input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.85);
+      filter: invert(0.88) sepia(0.2) saturate(2) hue-rotate(240deg);
     }
   </style>
 </head>
-<body class="bg-pastel-cream text-slate-800 dark:bg-pastel-darkBg dark:text-slate-100 min-h-screen flex flex-col lg:flex-row selection:bg-pink-300/40 selection:text-pink-900 dark:selection:bg-purple-500/30 dark:selection:text-purple-100">
+<body class="bg-pastel-cream text-neutral-800 dark:bg-pastel-darkBg dark:text-neutral-100 min-h-screen flex flex-col lg:flex-row selection:bg-pink-300/40 selection:text-pink-950 dark:selection:bg-pink-500/30 dark:selection:text-pink-100">
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 max-w-[90vw]">
-    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-lg border text-sm font-semibold flex items-center gap-2.5 bg-white border-purple-200 text-slate-800 dark:bg-pastel-darkElevated dark:border-purple-500/30 dark:text-slate-100">
+    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-lg border text-sm font-semibold flex items-center gap-2.5 bg-white border-pink-200 text-neutral-800 dark:bg-pastel-darkElevated dark:border-pink-500/30 dark:text-neutral-100">
       <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
       <span id="toastText" class="break-words">Ação concluída</span>
     </div>
   </div>
 
   <!-- Mobile / Tablet Top Header -->
-  <header class="lg:hidden sticky top-0 z-30 backdrop-blur-md bg-pastel-cream/90 dark:bg-pastel-darkBg/90 border-b border-purple-200/60 dark:border-purple-500/15 px-4 py-3 flex items-center justify-between gap-3">
+  <header class="lg:hidden sticky top-0 z-30 backdrop-blur-md bg-pastel-cream/90 dark:bg-pastel-darkBg/90 border-b border-pink-200/70 dark:border-purple-500/15 px-4 py-3 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white font-extrabold shadow-sm shrink-0">
         N
       </div>
       <div class="min-w-0">
         <div class="font-extrabold text-base tracking-tight leading-tight">Nimykss</div>
-        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Study Lab • <span class="font-mono">v2.8</span></div>
+        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v3.0</span></div>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 text-slate-700 dark:text-slate-200 hover:border-purple-400 transition">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-200 hover:border-pink-400 transition">
         <span id="mobileThemeLabel">Modo Claro</span>
       </button>
     </div>
   </header>
 
   <!-- Desktop Sidebar -->
-  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-r border-purple-200/70 dark:border-purple-500/15 bg-white/70 dark:bg-pastel-darkCard/70 backdrop-blur-md p-5 justify-between">
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-r border-pink-200/70 dark:border-purple-500/15 bg-white/80 dark:bg-pastel-darkCard/80 backdrop-blur-md p-5 justify-between">
     <div class="space-y-6">
       <!-- Brand -->
       <div class="flex items-center gap-3 px-1">
@@ -121,7 +121,7 @@
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-lg tracking-tight leading-none">Nimykss</div>
-          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.8</span></div>
+          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v3.0</span></div>
         </div>
       </div>
 
@@ -158,22 +158,22 @@
 
     <!-- Bottom Sidebar Controls -->
     <div class="space-y-3">
-      <div class="p-3.5 rounded-2xl bg-purple-50/80 dark:bg-pastel-darkElevated/80 border border-purple-200/60 dark:border-purple-500/15">
+      <div class="p-3.5 rounded-2xl bg-pink-50/80 dark:bg-pastel-darkElevated/90 border border-pink-200/70 dark:border-purple-500/15">
         <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-          <span class="text-slate-600 dark:text-slate-300">Meta Semanal</span>
-          <span id="sidebarWeeklyText" class="font-mono text-purple-600 dark:text-purple-300">0/25</span>
+          <span class="text-neutral-600 dark:text-neutral-300">Meta Semanal</span>
+          <span id="sidebarWeeklyText" class="font-mono text-pink-600 dark:text-pink-300">0/25</span>
         </div>
-        <div class="w-full h-2 rounded-full bg-purple-200/60 dark:bg-slate-800 overflow-hidden">
-          <div id="sidebarWeeklyBar" class="h-full rounded-full bg-gradient-to-r from-pink-400 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full h-2 rounded-full bg-pink-200/60 dark:bg-neutral-800 overflow-hidden">
+          <div id="sidebarWeeklyBar" class="h-full rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-500 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold bg-white dark:bg-pastel-darkElevated border border-purple-200/70 dark:border-purple-500/20 text-slate-700 dark:text-slate-200 hover:border-purple-400 transition">
+      <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold bg-white dark:bg-pastel-darkElevated border border-pink-200/80 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-200 hover:border-pink-400 transition">
         <span class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <span id="desktopThemeLabel">Modo Claro</span>
         </span>
-        <span class="text-[11px] text-slate-400">Alternar</span>
+        <span class="text-[11px] text-neutral-400">Alternar</span>
       </button>
     </div>
   </aside>
@@ -184,7 +184,7 @@
   </main>
 
   <!-- Mobile / Tablet Bottom Navigation -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-md bg-white/90 dark:bg-pastel-darkCard/95 border-t border-purple-200/70 dark:border-purple-500/20 px-2 py-2 flex items-center justify-around">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-md bg-white/95 dark:bg-pastel-darkCard/95 border-t border-pink-200/70 dark:border-purple-500/20 px-2 py-2 flex items-center justify-around">
     <button data-tab="dashboard" onclick="switchTab('dashboard')" class="mobile-nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Geral</span>
@@ -213,7 +213,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & DEFAULT CLEAN SCHEMA
     // =========================================================================
-    const APP_VERSION = 'v2.8';
+    const APP_VERSION = 'v3.0';
     const STORAGE_KEY = 'nimykss_study_lab_db';
     const LEGACY_KEYS = ['nimykss_active_ecosystem_v2', 'nimykss_active_ecosystem_v1'];
 
@@ -300,7 +300,7 @@
 
     function createEmptyState() {
       return {
-        schemaVersion: 2.8,
+        schemaVersion: 3.0,
         theme: 'dark',
         activeTab: 'dashboard',
         selectedSubjectId: null,
@@ -321,7 +321,6 @@
     function loadState() {
       let raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        // Check legacy key only to migrate user data if valid
         for (const k of LEGACY_KEYS) {
           const candidate = localStorage.getItem(k);
           if (candidate) {
@@ -347,7 +346,7 @@
         const merged = {
           ...base,
           ...parsed,
-          schemaVersion: 2.8,
+          schemaVersion: 3.0,
           subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
           exams: Array.isArray(parsed.exams) ? parsed.exams : [],
           exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [],
@@ -368,7 +367,6 @@
           })
         };
 
-        // Migrate single legacy activeSession if present
         if (parsed.activeSession && parsed.activeSession.items && parsed.activeSession.items.length > 0) {
           const alreadyExists = merged.activeSessions.some(s => s.id === parsed.activeSession.id);
           if (!alreadyExists) {
@@ -402,18 +400,17 @@
     let pendingDeleteKey = null;
     let pendingDeleteTimer = null;
 
-    // UI transient state for Session Builder & Active Question
     let sessionUI = {
-      mode: 'simulado', // 'lista' | 'simulado'
+      mode: 'simulado',
       subjectId: '',
       customSubjectName: '',
       title: 'Simulado P2 — Treino',
       rawPaste: '',
-      autoSplitSubitems: true,
+      revealRawPaste: false,
       quickCount: 5,
       quickTopic: 'Geral',
       showSolution: false,
-      pendingOutcome: null, // 'basic' | 'logic' | 'partial'
+      pendingOutcome: null,
       selectedStepId: 1,
       otherStepReason: '',
       triggerNote: ''
@@ -469,7 +466,6 @@
     function normalizeLatexText(raw) {
       if (!raw) return '';
       let txt = String(raw);
-      // Fix double-escaped backslashes from JSON/NotebookLM exports (e.g. \\sqrt -> \sqrt)
       txt = txt.replace(/\\\\([a-zA-Z]+)/g, '\\$1');
       txt = txt.replace(/\\\\([{}\[\]()])/g, '\\$1');
       return txt;
@@ -503,7 +499,7 @@
       text.textContent = message;
       icon.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
         type === 'error' ? 'bg-rose-400' :
-        type === 'info' ? 'bg-purple-400' : 'bg-emerald-400'
+        type === 'info' ? 'bg-pink-400' : 'bg-emerald-400'
       );
 
       toast.classList.remove('opacity-0', 'translate-y-2');
@@ -553,7 +549,7 @@
     }
 
     // =========================================================================
-    // 4. INTELLIGENT NOTEBOOKLM PARSER (MULTI-LINE, SINGLE-LINE, SUBITEMS a/b/c)
+    // 4. INTELLIGENT NOTEBOOKLM PARSER (ALWAYS AUTO-SPLITS (a),(b),(c) + EXTRACTS GABARITO)
     // =========================================================================
     function mapSlugToStepId(slugRaw) {
       const s = String(slugRaw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -568,20 +564,23 @@
       return 1;
     }
 
-    function splitStatementIntoSubitems(statement) {
-      const clean = statement.trim();
-      // Match "(a) ... (b) ... (c) ..." outside math or at clause boundaries
-      // Look for (a), (b), (c), (d) preceded by start of string, space, semicolon, colon, or period
+    function splitTextBySubitemMarkers(rawBlock) {
+      const clean = String(rawBlock || '').trim();
+      if (!clean) return null;
+
+      // Match (a), (b), (c), (d), (e) at start of string or preceded by whitespace, semicolon, colon, or period
       const markerRegex = /(?:^|[\s;:.])\(([a-e])\)\s+/gi;
       const matches = [];
       let m;
       while ((m = markerRegex.exec(clean)) !== null) {
         const letter = m[1].toLowerCase();
         const parenPos = clean.indexOf(`(${m[1]})`, m.index);
-        matches.push({ letter, pos: parenPos });
+        // Avoid duplicate matches at the exact same position
+        if (!matches.some(existing => existing.pos === parenPos)) {
+          matches.push({ letter, pos: parenPos });
+        }
       }
 
-      // Only split if we have at least (a) and (b) in sequence
       if (matches.length < 2 || matches[0].letter !== 'a') {
         return null;
       }
@@ -592,28 +591,25 @@
         const start = matches[i].pos;
         const end = i + 1 < matches.length ? matches[i + 1].pos : clean.length;
         let body = clean.slice(start, end).trim();
-        // Clean trailing semicolon if between items
         body = body.replace(/;\s*$/, '').trim();
-        const fullStatement = intro ? `${intro} ${body}` : body;
+        const combined = intro ? `${intro} ${body}` : body;
         subitems.push({
           letter: matches[i].letter,
-          statement: fullStatement
+          text: combined
         });
       }
       return subitems;
     }
 
-    function parseNotebookLMText(rawText, autoSplitSubitems = true) {
+    function parseNotebookLMText(rawText) {
       const text = normalizeLatexText(rawText || '').trim();
       if (!text) return [];
 
-      // Step 1: Split into individual raw question records even if NotebookLM joined them on a single line!
-      // A question header always looks like: [start or whitespace/newline] [optional leading pipe] (Q?\d+[a-z]?) | <topic> |
+      // Split into individual raw question records even when NotebookLM joins them on one line
       const recordStartRegex = /(?:^|\n|\s+)(?:\|\s*)?(Q?\d+[a-z]?)\s*\|\s*([^|\n]{1,90}?)\s*\|/gi;
       const boundaries = [];
       let match;
       while ((match = recordStartRegex.exec(text)) !== null) {
-        // Compute exact start index of the question ID (or leading pipe)
         const fullMatch = match[0];
         const leadingWsLen = fullMatch.match(/^[\s\n]*/)[0].length;
         boundaries.push(match.index + leadingWsLen);
@@ -628,7 +624,6 @@
           if (chunk) rawRecords.push(chunk);
         }
       } else {
-        // Fallback: line-by-line if user entered plain lines without pipes
         rawRecords = text.split('\n').map(l => l.trim()).filter(Boolean);
       }
 
@@ -647,22 +642,20 @@
         let solution = '';
 
         if (parts.length >= 3) {
-          // Format: ID | Topic | Slug | Statement | [peso: X] | [Gabarito: ...]
           const rawId = parts[0].replace(/^quest[aã]o\s*/i, '').trim();
-          qCode = /^q/i.test(rawId) ? rawId.toUpperCase().replace(/^Q(\d+)([A-Z])$/, 'Q$1$2') : `Q${rawId}`;
-          // Keep lowercase subitem letter if present e.g. Q1a
+          qCode = /^q/i.test(rawId) ? rawId.toUpperCase() : `Q${rawId}`;
           qCode = qCode.replace(/^(Q\d+)([A-Z])$/, (_, p1, p2) => `${p1}${p2.toLowerCase()}`);
 
           topic = parts[1] || 'Geral';
           stepId = mapSlugToStepId(parts[2]);
 
-          // Remaining columns: find statement, weight, and optional solution
           const remaining = parts.slice(3);
           const stmtChunks = [];
 
           for (const col of remaining) {
             const pesoMatch = col.match(/^peso\s*:\s*([\d.,]+)/i);
-            const gabMatch = col.match(/^(?:gabarito|resolu[cç][aã]o|resposta)\s*:\s*(.+)/is);
+            const gabMatch = col.match(/^(?:gabarito|resolu[cç][aã]o|solu[cç][aã]o|resposta)\s*:\s*(.+)/is);
+
             if (pesoMatch) {
               const parsedW = parseFloat(pesoMatch[1].replace(',', '.'));
               if (!isNaN(parsedW) && parsedW > 0) {
@@ -672,42 +665,51 @@
             } else if (gabMatch) {
               solution = gabMatch[1].trim();
             } else {
-              // Also check if peso is inline at end of column
-              const inlinePeso = col.match(/\bpeso\s*:\s*([\d.,]+)\s*$/i);
+              // Check if "Gabarito:" was appended inside the same column without a pipe separator
+              const inlineGabSplit = col.split(/\b(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)\s*:\s*/i);
+              let mainPart = inlineGabSplit[0].trim();
+              if (inlineGabSplit.length > 1) {
+                solution = inlineGabSplit.slice(1).join(' ').trim();
+              }
+
+              // Check if "peso: X" is at the start or end of mainPart
+              const inlinePeso = mainPart.match(/\bpeso\s*:\s*([\d.,]+)\b/i);
               if (inlinePeso) {
                 const parsedW = parseFloat(inlinePeso[1].replace(',', '.'));
                 if (!isNaN(parsedW) && parsedW > 0) {
                   weight = parsedW;
                   hasExplicitWeight = true;
                 }
-                const cleanedCol = col.replace(/\bpeso\s*:\s*[\d.,]+\s*$/i, '').trim();
-                if (cleanedCol) stmtChunks.push(cleanedCol);
-              } else {
-                stmtChunks.push(col);
+                mainPart = mainPart.replace(/\bpeso\s*:\s*[\d.,]+\b/i, '').trim();
               }
+              if (mainPart) stmtChunks.push(mainPart);
             }
           }
 
           statement = stmtChunks.join(' | ').trim() || parts[3] || '';
         }
 
-        // Optional auto-split into (a), (b), (c) if requested and question isn't already a subitem
+        // ALWAYS auto-split (a), (b), (c) into individual items so the user never has to inspect or click!
         const alreadySubitem = /q\d+[a-z]$/i.test(qCode);
-        const subitems = (autoSplitSubitems && !alreadySubitem) ? splitStatementIntoSubitems(statement) : null;
+        const subStatements = !alreadySubitem ? splitTextBySubitemMarkers(statement) : null;
+        const subSolutions = (!alreadySubitem && solution) ? splitTextBySubitemMarkers(solution) : null;
 
-        if (subitems && subitems.length >= 2) {
-          const subWeight = Number((weight / subitems.length).toFixed(2));
-          subitems.forEach(sub => {
+        if (subStatements && subStatements.length >= 2) {
+          const subWeight = Number((weight / subStatements.length).toFixed(2));
+          subStatements.forEach((sub, sIdx) => {
+            const matchedSol = subSolutions && subSolutions[sIdx]
+              ? subSolutions[sIdx].text
+              : solution;
             parsedItems.push({
               id: uid('q'),
               code: `${qCode}${sub.letter}`,
               topic,
               stepId,
-              statement: sub.statement,
+              statement: sub.text,
               weight: subWeight,
               hasExplicitWeight,
-              solution,
-              status: null, // 'correct' | 'partial' | 'basic' | 'logic'
+              solution: matchedSol,
+              status: null,
               scoreFactor: 0,
               bottleneckStepId: null,
               otherReason: '',
@@ -733,7 +735,6 @@
         }
       }
 
-      // If no explicit weights were given and we have items, normalize default weights nicely
       if (parsedItems.length > 0 && !parsedItems.some(i => i.hasExplicitWeight)) {
         const equalW = Number((10 / parsedItems.length).toFixed(2));
         parsedItems.forEach(i => { i.weight = equalW; });
@@ -743,19 +744,25 @@
     }
 
     // =========================================================================
-    // 5. PROMPT GENERATORS (NOTEBOOKLM)
+    // 5. PROMPT GENERATORS (NOTEBOOKLM — MANDATORY GABARITO + EXPLICIT a/b LINES)
     // =========================================================================
     function buildListExtractorPrompt(subjectName, mode) {
-      const tipo = mode === 'simulado' ? 'um simulado inédito de prova com 5 questões de nível universitário' : 'os exercícios da lista';
+      const tipo = mode === 'simulado'
+        ? 'um simulado inédito de prova com 5 questões (cada uma com itens (a) e (b), totalizando 10 sub-questões)'
+        : 'os exercícios da lista';
+
       return `Aja como um monitor de exatas da UFABC. Com base nas fontes desta disciplina (${subjectName || 'Matéria'}), gere ${tipo} cobrindo os tópicos principais do material.
 
-REGRAS ESTRITAS DE FORMATAÇÃO (SIGA EXATAMENTE):
-1. Retorne APENAS as linhas das questões, UMA POR LINHA (com quebra de linha real entre elas), SEM tabelas Markdown, SEM introduções e SEM textos antes ou depois.
-2. Desmembre itens (a), (b), (c) em linhas separadas (ex.: Q1a, Q1b) sempre que houver subitens independentes, dividindo o peso entre eles para a soma total dar 10.0.
-3. Use exatamente este formato separado por barra vertical (|):
-Q1a | Tópico da Questão | slug_base | Enunciado completo com fórmulas em LaTeX ($...$) | peso: 1.0 | Gabarito: Resolução comentada passo a passo e resposta final em LaTeX ($...$)
+REGRAS OBRIGATÓRIAS DE SAÍDA (SIGA À RISCA):
+1. Retorne APENAS as linhas estruturadas abaixo, UMA POR LINHA (com quebra de linha real entre elas), SEM tabelas Markdown, SEM introduções e SEM conclusões.
+2. NUNCA junte itens (a), (b), (c) na mesma linha! Crie uma linha separada para cada subitem (ex.: Q1a, Q1b, Q2a, Q2b), dividindo os pontos para a soma total dar 10.0.
+3. TODA linha DEVE conter obrigatoriamente as 6 colunas separadas por barra vertical (|), incluindo a coluna "Gabarito:" com a resolução passo a passo comentada em LaTeX ($...$):
 
-4. Para "slug_base", escolha APENAS uma destas palavras-chave conforme a base matemática mais exigida:
+EXEMPLO EXATO DO FORMATO QUE VOCÊ DEVE SEGUIR:
+Q1a | Funções e Domínio | funcoes | peso: 1.0 | Determine o domínio maximal de $f(x) = \\sqrt{\\ln(2x - 4)}$. | Gabarito: Passo 1: Exigir $2x - 4 > 0 \\implies x > 2$. Passo 2: Exigir $\\ln(2x - 4) \\ge 0 \\implies 2x - 4 \\ge 1 \\implies x \\ge \\frac{5}{2}$. Resposta final: $D(f) = [\\frac{5}{2}, +\\infty)$.
+Q1b | Equação Exponencial | potenciacao | peso: 1.0 | Resolva em $\\mathbb{R}$ a equação $4^x - 5 \\cdot 2^{x+1} + 16 = 0$. | Gabarito: Passo 1: Reescrever como $(2^x)^2 - 10 \\cdot 2^x + 16 = 0$. Passo 2: Substituir $y = 2^x$, obtendo $y^2 - 10y + 16 = 0 \\implies y = 2$ ou $y = 8$. Passo 3: Voltar para $x$: $2^x = 2 \\implies x = 1$ e $2^x = 8 \\implies x = 3$. Resposta final: $S = \\{1, 3\\}$.
+
+4. Para a 3ª coluna (slug da base), escolha APENAS uma destas opções:
 fracoes | fatoracao | potenciacao | equacoes | funcoes | trigonometria`;
     }
 
@@ -932,10 +939,23 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       render();
     }
 
+    function handlePasteInput(val) {
+      sessionUI.rawPaste = val;
+      // Keep raw paste shielded by default so the user never sees any gabarito accidentally
+      sessionUI.revealRawPaste = false;
+      render();
+    }
+
+    function clearPastedText() {
+      sessionUI.rawPaste = '';
+      sessionUI.revealRawPaste = false;
+      render();
+    }
+
     function startSessionFromPaste() {
-      const items = parseNotebookLMText(sessionUI.rawPaste, sessionUI.autoSplitSubitems);
+      const items = parseNotebookLMText(sessionUI.rawPaste);
       if (items.length === 0) {
-        showToast('Cole pelo menos uma questão no formato do NotebookLM.', 'error');
+        showToast('Cole a resposta do NotebookLM antes de iniciar.', 'error');
         return;
       }
 
@@ -958,10 +978,11 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       state.activeSessions.push(newSession);
       state.currentSessionId = newSession.id;
       sessionUI.rawPaste = '';
+      sessionUI.revealRawPaste = false;
       sessionUI.showSolution = false;
       sessionUI.pendingOutcome = null;
       saveState();
-      showToast(`${items.length} ${items.length === 1 ? 'questão carregada' : 'questões carregadas'}!`);
+      showToast(`${items.length} ${items.length === 1 ? 'questão carregada' : 'questões carregadas'} (itens a/b/c já separados)!`);
       render();
     }
 
@@ -1083,41 +1104,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       }
     }
 
-    function splitCurrentItemABC() {
-      const sess = getActiveSession();
-      if (!sess) return;
-      const idx = sess.currentIndex;
-      const item = sess.items[idx];
-      if (!item) return;
-
-      const detected = splitStatementIntoSubitems(item.statement);
-      const letters = detected ? detected.map(d => d.letter) : ['a', 'b', 'c'];
-      const subWeight = Number((item.weight / letters.length).toFixed(2));
-
-      const newSubItems = letters.map((lt, i) => ({
-        id: uid('q'),
-        code: `${item.code}${lt}`,
-        topic: item.topic,
-        stepId: item.stepId,
-        statement: detected ? detected[i].statement : `${item.statement} — Item (${lt})`,
-        weight: subWeight,
-        hasExplicitWeight: item.hasExplicitWeight,
-        solution: item.solution,
-        status: null,
-        scoreFactor: 0,
-        bottleneckStepId: null,
-        otherReason: '',
-        triggerNote: ''
-      }));
-
-      sess.items.splice(idx, 1, ...newSubItems);
-      sessionUI.showSolution = false;
-      sessionUI.pendingOutcome = null;
-      saveState();
-      showToast(`Questão desmembrada em ${letters.length} subitens!`);
-      render();
-    }
-
     function chooseOutcome(outcome) {
       const sess = getActiveSession();
       if (!sess) return;
@@ -1136,7 +1122,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           if (orig) orig.reviewedCompleted = true;
         }
 
-        // Advance automatically to next unanswered question if available
         const nextUnanswered = sess.items.findIndex((it, i) => i > sess.currentIndex && !it.status);
         if (nextUnanswered !== -1) {
           sess.currentIndex = nextUnanswered;
@@ -1146,7 +1131,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         showToast(`${item.code}: Resolvida sem trava!`);
         render();
       } else {
-        // 'partial' | 'basic' | 'logic'
         sessionUI.pendingOutcome = outcome;
         sessionUI.selectedStepId = item.stepId || 1;
         sessionUI.otherStepReason = '';
@@ -1168,7 +1152,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       item.otherReason = sessionUI.selectedStepId === 'other' ? (sessionUI.otherStepReason.trim() || 'Outro detalhe') : '';
       item.triggerNote = sessionUI.triggerNote.trim();
 
-      // Add +3 reinforcement to track step ONLY if a numeric leveling step (1..6) was selected
       if (typeof sessionUI.selectedStepId === 'number') {
         const step = state.trackSteps.find(s => s.id === sessionUI.selectedStepId);
         if (step) {
@@ -1180,7 +1163,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         }
       }
 
-      // Save 1-line trigger if provided
       if (item.triggerNote) {
         const stepObj = typeof sessionUI.selectedStepId === 'number'
           ? state.trackSteps.find(s => s.id === sessionUI.selectedStepId)
@@ -1197,7 +1179,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
       sessionUI.pendingOutcome = null;
 
-      // Advance to next unanswered question if available
       const nextUnanswered = sess.items.findIndex((it, i) => i > sess.currentIndex && !it.status);
       if (nextUnanswered !== -1) {
         sess.currentIndex = nextUnanswered;
@@ -1225,7 +1206,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       const sess = state.activeSessions[idx];
       const today = todayISO();
 
-      // Persist all answered (or all) items into state.exercises
       sess.items.forEach(item => {
         const finalStatus = item.status || 'correct';
         const needsReview = finalStatus !== 'correct';
@@ -1250,7 +1230,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         });
       });
 
-      // If Simulado, also record a Simulado report card
       if (sess.mode === 'simulado') {
         const { grade10 } = computeSessionGrade(sess);
         const correctCount = sess.items.filter(i => i.status === 'correct').length;
@@ -1428,7 +1407,208 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
     }
 
     // =========================================================================
-    // 9. RENDERERS FOR EACH VIEW
+    // 9. AUTONOMY & EVOLUTION CHART BUILDER (PASTEL PINK / GREEN / RED / PURPLE)
+    // =========================================================================
+    function buildAutonomyChartCard(filterSubject = null) {
+      const exercisesPool = filterSubject
+        ? state.exercises.filter(e => e.subjectId === filterSubject.id || e.subjectName === filterSubject.name)
+        : state.exercises;
+
+      const simuladosPool = filterSubject
+        ? state.simulados.filter(s => s.subjectId === filterSubject.id || s.subjectName === filterSubject.name)
+        : state.simulados;
+
+      let barRows = [];
+      if (filterSubject) {
+        const byTopic = {};
+        exercisesPool.forEach(ex => {
+          const t = ex.topic || 'Geral';
+          if (!byTopic[t]) byTopic[t] = [];
+          byTopic[t].push(ex);
+        });
+        barRows = Object.entries(byTopic).map(([label, list]) => {
+          const total = list.length;
+          const ok = list.filter(i => i.status === 'correct').length;
+          const partial = list.filter(i => i.status === 'partial').length;
+          const basic = list.filter(i => i.status === 'basic').length;
+          return {
+            label,
+            total,
+            okPct: Math.round((ok / total) * 100),
+            partialPct: Math.round((partial / total) * 100),
+            basicPct: Math.round((basic / total) * 100),
+            logicPct: Math.max(0, 100 - Math.round((ok / total) * 100) - Math.round((partial / total) * 100) - Math.round((basic / total) * 100))
+          };
+        });
+      } else {
+        const subjectsToPlot = state.subjects.length > 0
+          ? state.subjects.map(s => ({ id: s.id, name: s.name }))
+          : Array.from(new Set(exercisesPool.map(e => e.subjectName))).map(name => ({ id: null, name }));
+
+        barRows = subjectsToPlot.map(sub => {
+          const list = exercisesPool.filter(e => (sub.id && e.subjectId === sub.id) || e.subjectName === sub.name);
+          const total = list.length;
+          if (total === 0) {
+            return { label: sub.name, total: 0, okPct: 0, partialPct: 0, basicPct: 0, logicPct: 0 };
+          }
+          const ok = list.filter(i => i.status === 'correct').length;
+          const partial = list.filter(i => i.status === 'partial').length;
+          const basic = list.filter(i => i.status === 'basic').length;
+          const okPct = Math.round((ok / total) * 100);
+          const partialPct = Math.round((partial / total) * 100);
+          const basicPct = Math.round((basic / total) * 100);
+          const logicPct = Math.max(0, 100 - okPct - partialPct - basicPct);
+          return { label: sub.name, total, okPct, partialPct, basicPct, logicPct };
+        });
+      }
+
+      const byDate = {};
+      exercisesPool.forEach(ex => {
+        const d = ex.date || todayISO();
+        if (!byDate[d]) byDate[d] = { total: 0, score: 0 };
+        byDate[d].total += 1;
+        byDate[d].score += ex.status === 'correct' ? 1 : ex.status === 'partial' ? 0.5 : 0;
+      });
+
+      const dateKeys = Object.keys(byDate).sort();
+      const curvePoints = dateKeys.map(d => ({
+        label: formatDateBR(d).slice(0, 5),
+        value: Math.round((byDate[d].score / byDate[d].total) * 100),
+        count: byDate[d].total
+      }));
+
+      const svgW = 420;
+      const svgH = 150;
+      const padL = 32;
+      const padR = 16;
+      const padT = 18;
+      const padB = 26;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+
+      let svgCurveHTML = '';
+      if (curvePoints.length > 0) {
+        const coords = curvePoints.map((pt, i) => {
+          const x = curvePoints.length === 1
+            ? padL + plotW / 2
+            : padL + (i / (curvePoints.length - 1)) * plotW;
+          const y = padT + plotH - (pt.value / 100) * plotH;
+          return { ...pt, x, y };
+        });
+
+        const polylinePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const areaPts = coords.length > 1
+          ? `${coords[0].x.toFixed(1)},${padT + plotH} ${polylinePts} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`
+          : '';
+
+        svgCurveHTML = `
+          <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-40 overflow-visible">
+            <defs>
+              <linearGradient id="pastelAutonomyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f472b6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            ${[0, 50, 75, 100].map(val => {
+              const gy = padT + plotH - (val / 100) * plotH;
+              const isTarget = val === 75;
+              return `
+                <line x1="${padL}" y1="${gy}" x2="${svgW - padR}" y2="${gy}"
+                  stroke="${isTarget ? '#34d399' : '#a78bfa'}"
+                  stroke-opacity="${isTarget ? '0.45' : '0.18'}"
+                  stroke-dasharray="${isTarget ? '4 4' : '2 3'}"
+                  stroke-width="1" />
+                <text x="${padL - 6}" y="${gy + 3}" text-anchor="end" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">${val}%</text>
+              `;
+            }).join('')}
+
+            ${areaPts ? `<polygon points="${areaPts}" fill="url(#pastelAutonomyGrad)" />` : ''}
+            ${coords.length > 1 ? `<polyline fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ''}
+
+            ${coords.map(c => `
+              <g>
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.5" />
+                <text x="${c.x.toFixed(1)}" y="${c.y - 9}" text-anchor="middle" fill="#f472b6" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${c.value}%</text>
+                <text x="${c.x.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">${c.label}</text>
+              </g>
+            `).join('')}
+          </svg>
+        `;
+      } else {
+        svgCurveHTML = `
+          <div class="h-40 rounded-2xl border border-dashed border-pink-300/60 dark:border-purple-500/25 flex flex-col items-center justify-center text-center p-4">
+            <div class="text-xs font-bold text-pink-500">Curva de Evolução de Autonomia</div>
+            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 max-w-xs">
+              Conclua sua primeira lista ou simulado na aba <strong>Sessão Guiada</strong> para traçar sua evolução diária (meta: 75% sem trava).
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold">Gráfico de Autonomia & Diagnóstico de Erros</h2>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Proporção entre questões resolvidas sozinha vs. pontos de trava.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Sem trava</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span>Parcial</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>Mat. Básica</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Lógica</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <div class="space-y-3">
+              ${barRows.length === 0 ? `
+                <div class="p-5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/70 text-xs text-neutral-500 dark:text-neutral-400">
+                  Cadastre uma disciplina ou conclua exercícios para visualizar as barras de autonomia por matéria.
+                </div>
+              ` : barRows.map(row => `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-bold truncate">${escapeHTML(row.label)}</span>
+                    <span class="font-mono font-bold text-emerald-500 shrink-0">
+                      ${row.total > 0 ? `${row.okPct}% autônoma (${row.total} q.)` : '0 questões'}
+                    </span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-pink-100/80 dark:bg-pastel-darkElevated overflow-hidden flex">
+                    ${row.total > 0 ? `
+                      <div style="width: ${row.okPct}%" class="bg-emerald-400 h-full transition-all duration-300" title="Sem trava: ${row.okPct}%"></div>
+                      <div style="width: ${row.partialPct}%" class="bg-pink-400 h-full transition-all duration-300" title="Parcial: ${row.partialPct}%"></div>
+                      <div style="width: ${row.basicPct}%" class="bg-rose-400 h-full transition-all duration-300" title="Mat. Básica: ${row.basicPct}%"></div>
+                      <div style="width: ${row.logicPct}%" class="bg-purple-400 h-full transition-all duration-300" title="Lógica: ${row.logicPct}%"></div>
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+
+              ${simuladosPool.length > 0 ? `
+                <div class="pt-2 border-t border-pink-200/50 dark:border-purple-500/15 flex items-center justify-between text-xs">
+                  <span class="text-neutral-500 dark:text-neutral-400">Média nos Simulados:</span>
+                  <span class="font-mono font-extrabold text-pink-500">
+                    ${(simuladosPool.reduce((a, s) => a + Number(s.grade || 0), 0) / simuladosPool.length).toFixed(1)} / 10,0
+                  </span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-pastel-lightSub/80 dark:bg-pastel-darkElevated/70 border border-pink-200/60 dark:border-purple-500/15">
+              <div class="flex items-center justify-between text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1">
+                <span>Evolução Diária de Autonomia</span>
+                <span class="text-emerald-500 font-mono">Meta: 75%</span>
+              </div>
+              ${svgCurveHTML}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. RENDERERS FOR EACH VIEW
     // =========================================================================
     function updateNavBadges() {
       const activeCount = state.activeSessions.length;
@@ -1449,7 +1629,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         el.classList.toggle('hidden', dueCount === 0);
       });
 
-      // Weekly goal calculation
       const weekAgo = addDaysISO(today, -7);
       const weeklyDone = state.exercises.filter(e => e.date >= weekAgo).length;
       const totalWeeklyGoal = state.subjects.reduce((acc, s) => acc + (s.weeklyGoal || 15), 0) || 25;
@@ -1460,13 +1639,12 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       if (wText) wText.textContent = `${weeklyDone}/${totalWeeklyGoal}`;
       if (wBar) wBar.style.width = `${pct}%`;
 
-      // Active tab styling
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.tab === state.activeTab;
         btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition text-left ' + (
           isCurrent
-            ? 'bg-gradient-to-r from-pink-500/15 to-purple-500/20 text-purple-700 dark:text-purple-200 border border-purple-300/60 dark:border-purple-500/30 shadow-sm'
-            : 'text-slate-600 dark:text-slate-400 hover:bg-purple-50/70 dark:hover:bg-pastel-darkElevated/60'
+            ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-pink-700 dark:text-pink-200 border border-pink-300/70 dark:border-purple-500/30 shadow-sm'
+            : 'text-neutral-600 dark:text-neutral-400 hover:bg-pink-50/70 dark:hover:bg-pastel-darkElevated/60'
         );
       });
 
@@ -1474,8 +1652,8 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         const isCurrent = btn.dataset.tab === state.activeTab;
         btn.className = 'mobile-nav-btn relative flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition ' + (
           isCurrent
-            ? 'text-purple-600 dark:text-purple-300 bg-purple-500/10'
-            : 'text-slate-500 dark:text-slate-400'
+            ? 'text-pink-600 dark:text-pink-300 bg-pink-500/15'
+            : 'text-neutral-500 dark:text-neutral-400'
         );
       });
     }
@@ -1490,7 +1668,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       const autonomousCount = subExercises.filter(e => e.status === 'correct').length;
       const autonomyPct = solvedCount > 0 ? Math.round((autonomousCount / solvedCount) * 100) : 0;
 
-      // Group exercises by listTitle
       const listsMap = {};
       subExercises.forEach(ex => {
         const key = ex.listTitle || 'Lista Geral';
@@ -1502,7 +1679,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       return `
         <div class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="switchTab('dashboard', null)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/20 hover:border-purple-400 transition">
+            <button onclick="switchTab('dashboard', null)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/20 hover:border-pink-400 transition">
               ← Voltar para Visão Geral
             </button>
             <button onclick="deleteSubject('${subject.id}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20 hover:bg-rose-500/20 transition">
@@ -1510,15 +1687,14 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </button>
           </div>
 
-          <!-- Header Card -->
-          <div class="p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 shadow-sm space-y-4">
+          <div class="p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 shadow-sm space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="min-w-0">
                 <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 mb-2">
                   ${escapeHTML(subject.code)}
                 </span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words">${escapeHTML(subject.name)}</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Meta semanal: <span class="font-mono font-bold text-slate-700 dark:text-slate-200">${subject.weeklyGoal} questões</span></p>
+                <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Meta semanal: <span class="font-mono font-bold text-neutral-700 dark:text-neutral-200">${subject.weeklyGoal} questões</span></p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button onclick="sessionUI.subjectId='${subject.id}'; sessionUI.mode='lista'; switchTab('session')" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/25 transition">
@@ -1531,51 +1707,52 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div class="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-pastel-darkElevated/70">
-                <div class="text-xs text-slate-500 dark:text-slate-400">Autonomia</div>
+              <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80">
+                <div class="text-xs text-neutral-500 dark:text-neutral-400">Autonomia</div>
                 <div class="text-xl font-extrabold font-mono text-emerald-500 mt-0.5">${autonomyPct}%</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-pastel-darkElevated/70">
-                <div class="text-xs text-slate-500 dark:text-slate-400">Questões Feitas</div>
+              <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80">
+                <div class="text-xs text-neutral-500 dark:text-neutral-400">Questões Feitas</div>
                 <div class="text-xl font-extrabold font-mono mt-0.5">${solvedCount}</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-pastel-darkElevated/70">
-                <div class="text-xs text-slate-500 dark:text-slate-400">Simulados</div>
+              <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80">
+                <div class="text-xs text-neutral-500 dark:text-neutral-400">Simulados</div>
                 <div class="text-xl font-extrabold font-mono text-pink-500 mt-0.5">${subSimulados.length + subActiveSessions.filter(s => s.mode === 'simulado').length}</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-pastel-darkElevated/70">
-                <div class="text-xs text-slate-500 dark:text-slate-400">Listas Registradas</div>
+              <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80">
+                <div class="text-xs text-neutral-500 dark:text-neutral-400">Listas Registradas</div>
                 <div class="text-xl font-extrabold font-mono text-purple-500 mt-0.5">${listEntries.length}</div>
               </div>
             </div>
           </div>
 
-          <!-- Provas da Matéria (Editáveis) -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 space-y-4">
+          ${buildAutonomyChartCard(subject)}
+
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="text-base font-extrabold">Cronograma de Provas (${escapeHTML(subject.name)})</h2>
               <form onsubmit="addExamToSubject(event, '${subject.id}')" class="flex flex-wrap items-center gap-2">
-                <input name="examTitle" placeholder="Ex.: P1, P2, Sub" class="px-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20 w-28" required />
-                <input name="examDate" type="date" class="px-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" required />
-                <button type="submit" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">+ Adicionar</button>
+                <input name="examTitle" placeholder="Ex.: P1, P2, Sub" class="px-3 py-1.5 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20 w-28" required />
+                <input name="examDate" type="date" class="px-3 py-1.5 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" required />
+                <button type="submit" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">+ Adicionar</button>
               </form>
             </div>
 
             ${subExams.length === 0 ? `
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nenhuma prova cadastrada ainda para esta matéria.</p>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhuma prova cadastrada ainda para esta matéria.</p>
             ` : `
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 ${subExams.map(ex => {
                   const d = daysUntil(ex.date);
                   const badge = d === null ? '' : d < 0 ? 'Realizada' : d === 0 ? 'Hoje!' : `Faltam ${d}d`;
                   return `
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200/60 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
                       <div class="min-w-0">
                         <div class="font-bold text-sm">${escapeHTML(ex.title)}</div>
                         <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-pink-500/15 text-pink-600 dark:text-pink-300">${badge}</span>
                       </div>
                       <div class="flex items-center gap-2">
-                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/25" />
+                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
                         <button onclick="deleteExam('${ex.id}')" title="Excluir prova" class="p-2 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/15 transition">
                           ${pendingDeleteKey === `del_exam_${ex.id}` ? 'Confirmar' : '✕'}
                         </button>
@@ -1587,8 +1764,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             `}
           </div>
 
-          <!-- Simulados (Em Andamento e Concluídos) -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Simulados & Sessões Atreladas</h2>
 
             ${subActiveSessions.length > 0 ? `
@@ -1604,11 +1780,11 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-pink-500 text-white">${sess.mode === 'simulado' ? 'Simulado Ativo' : 'Lista Ativa'}</span>
                           <span class="font-bold text-sm break-words">${escapeHTML(sess.title)}</span>
                         </div>
-                        <div class="text-xs text-slate-600 dark:text-slate-300 mt-1 font-mono">
+                        <div class="text-xs text-neutral-600 dark:text-neutral-300 mt-1 font-mono">
                           Progresso: ${answered}/${sess.items.length} questões ${sess.mode === 'simulado' ? `• Nota parcial: ${grade10.toFixed(1)} / 10.0` : ''}
                         </div>
                       </div>
-                      <button onclick="selectActiveSession('${sess.id}'); switchTab('session')" class="px-4 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white hover:bg-pink-500 transition">
+                      <button onclick="selectActiveSession('${sess.id}'); switchTab('session')" class="px-4 py-2 rounded-xl text-xs font-bold bg-pink-500 text-white hover:bg-pink-400 transition">
                         Continuar ${sess.mode === 'simulado' ? 'Simulado' : 'Lista'} →
                       </button>
                     </div>
@@ -1618,18 +1794,18 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             ` : ''}
 
             ${subSimulados.length === 0 && subActiveSessions.length === 0 ? `
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nenhum simulado realizado ou em andamento para ${escapeHTML(subject.name)} ainda.</p>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhum simulado realizado ou em andamento para ${escapeHTML(subject.name)} ainda.</p>
             ` : ''}
 
             ${subSimulados.length > 0 ? `
               <div class="space-y-2.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Simulados Concluídos</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-neutral-400">Simulados Concluídos</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   ${subSimulados.map(sim => `
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200/60 dark:border-purple-500/15 flex items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/15 flex items-center justify-between gap-3">
                       <div class="min-w-0">
                         <div class="font-bold text-sm break-words">${escapeHTML(sim.title)}</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${formatDateBR(sim.date)} • ${sim.correctCount}/${sim.totalQuestions} acertos</div>
+                        <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">${formatDateBR(sim.date)} • ${sim.correctCount}/${sim.totalQuestions} acertos</div>
                       </div>
                       <div class="flex items-center gap-2 shrink-0">
                         <span class="px-3 py-1 rounded-xl font-mono font-extrabold text-sm ${sim.grade >= 7 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">
@@ -1646,11 +1822,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             ` : ''}
           </div>
 
-          <!-- Listas de Exercícios da Matéria -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Listas & Sessões Concluídas (${listEntries.length})</h2>
             ${listEntries.length === 0 ? `
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nenhuma lista finalizada ainda nesta disciplina.</p>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhuma lista finalizada ainda nesta disciplina.</p>
             ` : `
               <div class="space-y-3">
                 ${listEntries.map(([lTitle, items]) => {
@@ -1658,10 +1833,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   const pct = Math.round((ok / items.length) * 100);
                   const delKey = `del_grp_${subject.name}_${lTitle}`;
                   return `
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200/60 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
                       <div class="min-w-0">
                         <div class="font-bold text-sm break-words">${escapeHTML(lTitle)}</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${ok}/${items.length} sem trava (${pct}% autonomia)</div>
+                        <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">${ok}/${items.length} sem trava (${pct}% autonomia)</div>
                       </div>
                       <button onclick="deleteExerciseGroup('${escapeHTML(lTitle).replace(/'/g, "\\'")}', '${escapeHTML(subject.name).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 transition">
                         ${pendingDeleteKey === delKey ? 'Clique p/ confirmar' : 'Excluir Lista'}
@@ -1688,62 +1863,60 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       const today = todayISO();
       const dueReviews = state.exercises.filter(e => e.nextReviewDate && e.nextReviewDate <= today && !e.reviewedCompleted).length;
 
-      // Sort upcoming exams
       const sortedExams = [...state.exams].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       return `
         <div class="space-y-6">
-          <!-- Header -->
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 mb-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 mb-2">
                 Painel Acadêmico • Quadrimestre Ativo
               </span>
               <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Visão Geral dos Estudos</h1>
             </div>
             <div class="flex flex-wrap gap-2.5">
-              <button onclick="switchTab('session')" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-sm hover:opacity-95 transition">
+              <button onclick="switchTab('session')" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-sm hover:opacity-95 transition">
                 + Iniciar Sessão / Simulado
               </button>
             </div>
           </div>
 
-          <!-- KPI Row -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20">
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Autonomia Global</div>
+            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+              <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Autonomia Global</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-500 mt-1">${globalAutonomy}%</div>
-              <div class="text-[11px] text-slate-400 mt-1">${autonomousEx} de ${totalEx} sem trava</div>
+              <div class="text-[11px] text-neutral-400 mt-1">${autonomousEx} de ${totalEx} sem trava</div>
             </div>
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20">
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Sessões Ativas</div>
+            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+              <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Sessões Ativas</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-pink-500 mt-1">${state.activeSessions.length}</div>
-              <div class="text-[11px] text-slate-400 mt-1">Simulados e listas abertas</div>
+              <div class="text-[11px] text-neutral-400 mt-1">Simulados e listas abertas</div>
             </div>
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20">
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Simulados Feitos</div>
+            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+              <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Simulados Feitos</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-purple-500 mt-1">${state.simulados.length}</div>
-              <div class="text-[11px] text-slate-400 mt-1">Boletins salvos</div>
+              <div class="text-[11px] text-neutral-400 mt-1">Boletins salvos</div>
             </div>
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20">
-              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Revisões D+2/D+7</div>
+            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+              <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Revisões D+2/D+7</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-rose-500 mt-1">${dueReviews}</div>
-              <div class="text-[11px] text-slate-400 mt-1">Pendentes para hoje</div>
+              <div class="text-[11px] text-neutral-400 mt-1">Pendentes para hoje</div>
             </div>
           </div>
 
-          <!-- Minhas Disciplinas + Cadastro Rápido -->
+          ${buildAutonomyChartCard(null)}
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="text-base font-extrabold">Minhas Disciplinas (${state.subjects.length})</h2>
-                <span class="text-xs text-slate-400">Clique na matéria para ver detalhes</span>
+                <span class="text-xs text-neutral-400">Clique na matéria para ver detalhes</span>
               </div>
 
               ${state.subjects.length === 0 ? `
-                <div class="p-6 rounded-2xl border border-dashed border-purple-300 dark:border-purple-500/30 text-center space-y-2">
+                <div class="p-6 rounded-2xl border border-dashed border-pink-300 dark:border-purple-500/30 text-center space-y-2">
                   <div class="font-bold text-sm">Nenhuma disciplina cadastrada ainda</div>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Use o formulário ao lado para adicionar suas matérias do quadrimestre (ex.: Bases Matemáticas, Cálculo I, Fenômenos Mecânicos) e as datas de P1/P2.</p>
+                  <p class="text-xs text-neutral-500 dark:text-neutral-400">Use o formulário ao lado para adicionar suas matérias do quadrimestre (ex.: Bases Matemáticas, Cálculo I, Fenômenos Mecânicos) e as datas de P1/P2.</p>
                 </div>
               ` : `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1755,25 +1928,25 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                     const nextExam = sortedExams.find(ex => (ex.subjectId === sub.id || ex.subjectName === sub.name) && daysUntil(ex.date) >= 0);
 
                     return `
-                      <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-pastel-darkElevated border border-purple-200/60 dark:border-purple-500/15 hover:border-purple-400 transition flex flex-col justify-between gap-3">
+                      <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/15 hover:border-pink-400 transition flex flex-col justify-between gap-3">
                         <div class="space-y-2">
                           <div class="flex items-start justify-between gap-2">
                             <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300">${escapeHTML(sub.code)}</span>
                             ${activeCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/20 text-pink-500">${activeCount} em andamento</span>` : ''}
                           </div>
-                          <button onclick="switchTab('dashboard', '${sub.id}')" class="text-left font-extrabold text-base hover:text-purple-500 transition break-words block w-full">
+                          <button onclick="switchTab('dashboard', '${sub.id}')" class="text-left font-extrabold text-base hover:text-pink-500 transition break-words block w-full">
                             ${escapeHTML(sub.name)}
                           </button>
-                          <div class="text-xs text-slate-500 dark:text-slate-400">
+                          <div class="text-xs text-neutral-500 dark:text-neutral-400">
                             ${subEx.length} questões • ${pct}% autonomia
                             ${nextExam ? ` • <span class="text-pink-500 font-semibold">${escapeHTML(nextExam.title)} em ${daysUntil(nextExam.date)}d</span>` : ''}
                           </div>
                         </div>
                         <div class="space-y-2">
-                          <div class="w-full h-1.5 rounded-full bg-purple-200/50 dark:bg-slate-800 overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-purple-500" style="width: ${pct}%"></div>
+                          <div class="w-full h-1.5 rounded-full bg-pink-200/60 dark:bg-neutral-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-purple-500" style="width: ${pct}%"></div>
                           </div>
-                          <button onclick="switchTab('dashboard', '${sub.id}')" class="w-full py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 hover:border-purple-400 transition">
+                          <button onclick="switchTab('dashboard', '${sub.id}')" class="w-full py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 hover:border-pink-400 transition">
                             Ver Detalhes, Listas & Simulados →
                           </button>
                         </div>
@@ -1784,61 +1957,59 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               `}
             </div>
 
-            <!-- Add Subject Form -->
-            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">+ Adicionar Disciplina</h2>
               <form onsubmit="addSubject(event)" class="space-y-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Nome da Matéria *</label>
-                  <input name="subName" placeholder="Ex.: Bases Matemáticas" required class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20 focus:outline-none focus:border-purple-500" />
+                  <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Nome da Matéria *</label>
+                  <input name="subName" placeholder="Ex.: Bases Matemáticas" required class="w-full px-3.5 py-2 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20 focus:outline-none focus:border-pink-500" />
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Sigla</label>
-                    <input name="subCode" placeholder="Ex.: BM" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                    <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Sigla</label>
+                    <input name="subCode" placeholder="Ex.: BM" class="w-full px-3.5 py-2 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Meta / Sem.</label>
-                    <input name="subGoal" type="number" value="15" min="1" max="100" class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                    <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Meta / Sem.</label>
+                    <input name="subGoal" type="number" value="15" min="1" max="100" class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data P1 (opc.)</label>
-                    <input name="p1Date" type="date" class="w-full px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                    <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Data P1 (opc.)</label>
+                    <input name="p1Date" type="date" class="w-full px-2.5 py-2 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data P2 (opc.)</label>
-                    <input name="p2Date" type="date" class="w-full px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                    <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Data P2 (opc.)</label>
+                    <input name="p2Date" type="date" class="w-full px-2.5 py-2 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                   </div>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-2xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">
+                <button type="submit" class="w-full py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
                   Salvar Disciplina
                 </button>
               </form>
             </div>
           </div>
 
-          <!-- Planejador Reverso de Provas -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-extrabold">Planejador Reverso de Provas (Datas Editáveis)</h2>
-              <span class="text-xs text-slate-400">Altere a data direto no calendário para recalcular</span>
+              <span class="text-xs text-neutral-400">Altere a data direto no calendário para recalcular</span>
             </div>
             ${sortedExams.length === 0 ? `
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nenhuma avaliação agendada. Cadastre uma disciplina com datas de P1/P2 ou abra uma matéria para adicionar provas.</p>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhuma avaliação agendada. Cadastre uma disciplina com datas de P1/P2 ou abra uma matéria para adicionar provas.</p>
             ` : `
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 ${sortedExams.map(ex => {
                   const d = daysUntil(ex.date);
                   const urgencyClass = d !== null && d <= 7 && d >= 0
                     ? 'border-rose-400/50 bg-rose-500/5'
-                    : 'border-purple-200/60 dark:border-purple-500/15 bg-slate-50/80 dark:bg-pastel-darkElevated';
+                    : 'border-pink-200/60 dark:border-purple-500/15 bg-pastel-lightSub dark:bg-pastel-darkElevated';
                   return `
                     <div class="p-4 rounded-2xl border ${urgencyClass} flex flex-col justify-between gap-3">
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                          <div class="text-xs font-bold text-purple-500 break-words">${escapeHTML(ex.subjectName)}</div>
+                          <div class="text-xs font-bold text-pink-500 break-words">${escapeHTML(ex.subjectName)}</div>
                           <div class="font-extrabold text-base mt-0.5">${escapeHTML(ex.title)}</div>
                         </div>
                         <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold shrink-0 ${d !== null && d <= 7 && d >= 0 ? 'bg-rose-500/20 text-rose-500' : 'bg-purple-500/15 text-purple-500'}">
@@ -1846,7 +2017,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         </span>
                       </div>
                       <div class="flex items-center justify-between gap-2 pt-1">
-                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/20" />
+                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/20" />
                         <button onclick="deleteExam('${ex.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/15 transition">
                           ${pendingDeleteKey === `del_exam_${ex.id}` ? 'Confirmar' : 'Excluir'}
                         </button>
@@ -1864,18 +2035,18 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
     function renderSessionView() {
       const activeSession = getActiveSession();
       const previewItems = sessionUI.rawPaste.trim()
-        ? parseNotebookLMText(sessionUI.rawPaste, sessionUI.autoSplitSubitems)
+        ? parseNotebookLMText(sessionUI.rawPaste)
         : [];
+      const withSolutionCount = previewItems.filter(i => i.solution && i.solution.length > 0).length;
 
       const selectedSub = state.subjects.find(s => s.id === sessionUI.subjectId);
       const currentSubName = selectedSub ? selectedSub.name : (sessionUI.customSubjectName || 'Matéria');
 
       return `
         <div class="space-y-6">
-          <!-- Top Header -->
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 mb-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 mb-2">
                 Fluxo Guiado sem Cronômetro • Tablet + NotebookLM + Obsidian
               </span>
               <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sessão de Resolução & Simulados</h1>
@@ -1885,125 +2056,154 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 <span class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 border border-pink-500/25">
                   ${activeSession.mode === 'simulado' ? 'Simulado (Escala 10)' : 'Lista Guiada'}
                 </span>
-                <button onclick="finishActiveSession('${activeSession.id}')" class="px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition">
+                <button onclick="finishActiveSession('${activeSession.id}')" class="px-4 py-2 rounded-2xl text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-400 transition">
                   Concluir & Salvar Boletim
                 </button>
               </div>
             ` : ''}
           </div>
 
-          <!-- Multi-Session Switcher Bar (if 1+ active sessions exist) -->
           ${state.activeSessions.length > 0 ? `
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 flex flex-wrap items-center gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mr-1">Em Andamento (${state.activeSessions.length}):</span>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-neutral-400 mr-1">Em Andamento (${state.activeSessions.length}):</span>
               ${state.activeSessions.map(s => {
                 const isSelected = activeSession && s.id === activeSession.id;
                 const done = s.items.filter(i => i.status).length;
                 return `
                   <button onclick="selectActiveSession('${s.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                     isSelected
-                      ? 'bg-purple-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-pastel-darkElevated text-slate-700 dark:text-slate-300 hover:border-purple-400 border border-transparent'
+                      ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-sm'
+                      : 'bg-pastel-lightSub dark:bg-pastel-darkElevated text-neutral-700 dark:text-neutral-300 hover:border-pink-400 border border-transparent'
                   }">
                     <span>${escapeHTML(s.subjectName)} • ${escapeHTML(s.title)}</span>
-                    <span class="font-mono text-[11px] opacity-80">(${done}/${s.items.length})</span>
+                    <span class="font-mono text-[11px] opacity-85">(${done}/${s.items.length})</span>
                   </button>
                 `;
               }).join('')}
             </div>
           ` : ''}
 
-          <!-- Active Session Player -->
           ${activeSession ? renderActiveSessionPlayer(activeSession) : ''}
 
           <!-- New Session / Simulado Builder Card -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-5">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-lg font-extrabold">${activeSession ? '+ Abrir Outra Lista ou Simulado Paralelo' : 'Iniciar Nova Lista ou Simulado'}</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Você pode manter vários simulados e listas abertos ao mesmo tempo para matérias diferentes.</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Itens (a), (b), (c) são desmembrados automaticamente e o gabarito fica oculto até você resolver.</p>
               </div>
-              <div class="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-pastel-darkElevated border border-purple-200/60 dark:border-purple-500/20">
-                <button onclick="sessionUI.mode='lista'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'lista' ? 'bg-white dark:bg-pastel-darkCard text-purple-600 dark:text-purple-300 shadow-sm' : 'text-slate-500'}">
+              <div class="inline-flex p-1 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/20">
+                <button onclick="sessionUI.mode='lista'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'lista' ? 'bg-white dark:bg-pastel-darkCard text-purple-600 dark:text-purple-300 shadow-sm' : 'text-neutral-500'}">
                   Lista Guiada
                 </button>
-                <button onclick="sessionUI.mode='simulado'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'simulado' ? 'bg-pink-500 text-white shadow-sm' : 'text-slate-500'}">
+                <button onclick="sessionUI.mode='simulado'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'simulado' ? 'bg-pink-500 text-white shadow-sm' : 'text-neutral-500'}">
                   Simulado de Prova
                 </button>
               </div>
             </div>
 
-            <!-- Subject & Title Inputs -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Disciplina</label>
-                <select onchange="sessionUI.subjectId=this.value; render()" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20">
+                <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Disciplina</label>
+                <select onchange="sessionUI.subjectId=this.value; render()" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20">
                   <option value="">-- Digitar nome avulso --</option>
                   ${state.subjects.map(s => `<option value="${s.id}" ${sessionUI.subjectId === s.id ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
                 </select>
               </div>
               ${!sessionUI.subjectId ? `
                 <div>
-                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Nome da Matéria</label>
-                  <input value="${escapeHTML(sessionUI.customSubjectName)}" oninput="sessionUI.customSubjectName=this.value" placeholder="Ex.: Bases Matemáticas" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                  <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Nome da Matéria</label>
+                  <input value="${escapeHTML(sessionUI.customSubjectName)}" oninput="sessionUI.customSubjectName=this.value" placeholder="Ex.: Bases Matemáticas" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                 </div>
               ` : ''}
               <div class="${sessionUI.subjectId ? 'sm:col-span-2' : ''}">
-                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Título da Lista / Simulado</label>
-                <input value="${escapeHTML(sessionUI.title)}" oninput="sessionUI.title=this.value" placeholder="Ex.: Simulado P2 — Treino" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Título da Lista / Simulado</label>
+                <input value="${escapeHTML(sessionUI.title)}" oninput="sessionUI.title=this.value" placeholder="Ex.: Simulado P2 — Treino" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
               </div>
             </div>
 
-            <!-- NotebookLM Prompt Copy & Paste Extractor -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/60 dark:bg-pastel-darkElevated/70 border border-purple-200/70 dark:border-purple-500/20 space-y-3">
+            <!-- Zero-Spoiler NotebookLM Prompt & Paste Box -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-pink-50/70 dark:bg-pastel-darkElevated/80 border border-pink-200/80 dark:border-purple-500/20 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-extrabold text-purple-700 dark:text-purple-200">1. Extrator via NotebookLM (com Gabarito & LaTeX)</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Copie o prompt, cole no seu caderno do NotebookLM e traga a resposta para cá.</div>
+                  <div class="text-sm font-extrabold text-pink-700 dark:text-pink-200">1. Gerar & Colar do NotebookLM (Anti-Spoiler Ativo)</div>
+                  <div class="text-xs text-neutral-500 dark:text-neutral-400">Copie o prompt, clique no botão de copiar do NotebookLM e cole abaixo sem precisar ler o gabarito.</div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Cole no NotebookLM.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-purple-300 dark:border-purple-500/30 text-purple-700 dark:text-purple-200 hover:border-purple-500 transition">
+                  <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Cole no NotebookLM.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-300 dark:border-purple-500/30 text-pink-700 dark:text-pink-200 hover:border-pink-500 transition">
                     Só Copiar Prompt
                   </button>
-                  <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">
+                  <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
                     Copiar & Abrir LM ↗
                   </button>
                 </div>
               </div>
 
-              <textarea
-                rows="4"
-                oninput="sessionUI.rawPaste=this.value; render()"
-                placeholder="Cole aqui a saída do NotebookLM (mesmo que venha tudo numa linha só ou com itens (a), (b), (c))..."
-                class="w-full p-3.5 rounded-2xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/25 focus:outline-none focus:border-purple-500"
-              >${escapeHTML(sessionUI.rawPaste)}</textarea>
-
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
-                  <input type="checkbox" ${sessionUI.autoSplitSubitems ? 'checked' : ''} onchange="sessionUI.autoSplitSubitems=this.checked; render()" class="rounded text-purple-600" />
-                  <span>Auto-desmembrar itens (a), (b), (c) em questões individuais (ex.: Q1a, Q1b)</span>
-                </label>
-
-                <div class="flex items-center gap-3">
-                  ${previewItems.length > 0 ? `
-                    <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                      ✓ ${previewItems.length} ${previewItems.length === 1 ? 'item reconhecido' : 'itens reconhecidos'}
-                    </span>
-                  ` : ''}
-                  <button onclick="startSessionFromPaste()" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-sm hover:opacity-95 transition">
-                    Carregar Questões & Iniciar →
-                  </button>
+              ${sessionUI.rawPaste.trim() && !sessionUI.revealRawPaste ? `
+                <!-- Spoiler Shield Active -->
+                <div class="p-4 rounded-2xl bg-white dark:bg-pastel-darkCard border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+                        🔒 Texto colado protegido contra spoiler
+                      </span>
+                      <span class="text-xs font-mono font-bold text-pink-500">
+                        ${previewItems.length} ${previewItems.length === 1 ? 'questão detectada' : 'questões detectadas'}
+                      </span>
+                      ${withSolutionCount > 0 ? `
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-600 dark:text-purple-300">
+                          ✓ ${withSolutionCount} com gabarito oculto pronto
+                        </span>
+                      ` : ''}
+                    </div>
+                    <p class="text-[11px] text-neutral-500 dark:text-neutral-400">
+                      Os itens (a), (b), (c) já foram separados automaticamente e as resoluções ficarão escondidas até você clicar em "Ver Gabarito" durante a prova.
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="sessionUI.revealRawPaste=true; render()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-pastel-lightSub dark:bg-pastel-darkElevated text-neutral-600 dark:text-neutral-300 hover:border-pink-400 border border-transparent">
+                      Espiar texto
+                    </button>
+                    <button type="button" onclick="clearPastedText()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10">
+                      Limpar
+                    </button>
+                  </div>
                 </div>
+              ` : `
+                <div class="space-y-2">
+                  <textarea
+                    rows="4"
+                    oninput="handlePasteInput(this.value)"
+                    placeholder="Clique aqui e aperte Ctrl+V para colar a resposta do NotebookLM (o texto será ocultado automaticamente assim que você colar para não mostrar o gabarito)..."
+                    class="w-full p-3.5 rounded-2xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 focus:outline-none focus:border-pink-500"
+                  >${escapeHTML(sessionUI.rawPaste)}</textarea>
+                  ${sessionUI.rawPaste.trim() ? `
+                    <div class="flex justify-end">
+                      <button type="button" onclick="sessionUI.revealRawPaste=false; render()" class="text-xs font-bold text-pink-500 hover:underline">
+                        🔒 Ocultar texto novamente
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              `}
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">
+                  Separação automática de <strong>(a), (b), (c)</strong> ativada por padrão.
+                </span>
+
+                <button onclick="startSessionFromPaste()" class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-sm hover:opacity-95 transition">
+                  Carregar Questões & Iniciar →
+                </button>
               </div>
             </div>
 
-            <!-- Quick Numbered Queue Alternative -->
-            <div class="pt-2 border-t border-purple-200/50 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Ou gere uma fila rápida sem colar texto:</div>
+            <div class="pt-2 border-t border-pink-200/50 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs font-bold text-neutral-500 dark:text-neutral-400">Ou gere uma fila rápida sem colar texto:</div>
               <div class="flex flex-wrap items-center gap-2">
-                <input type="number" min="1" max="30" value="${sessionUI.quickCount}" oninput="sessionUI.quickCount=this.value" class="w-16 px-2.5 py-1.5 rounded-xl text-xs font-mono bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
-                <input value="${escapeHTML(sessionUI.quickTopic)}" oninput="sessionUI.quickTopic=this.value" placeholder="Assunto (ex.: Limites)" class="w-40 px-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
-                <button onclick="startQuickQueueSession()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-pastel-darkElevated hover:bg-purple-500/20 transition">
+                <input type="number" min="1" max="30" value="${sessionUI.quickCount}" oninput="sessionUI.quickCount=this.value" class="w-16 px-2.5 py-1.5 rounded-xl text-xs font-mono bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
+                <input value="${escapeHTML(sessionUI.quickTopic)}" oninput="sessionUI.quickTopic=this.value" placeholder="Assunto (ex.: Limites)" class="w-40 px-3 py-1.5 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
+                <button onclick="startQuickQueueSession()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-pink-500/15 text-pink-700 dark:text-pink-200 hover:bg-pink-500/25 transition">
                   Gerar Fila Numerada
                 </button>
               </div>
@@ -2019,32 +2219,30 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       if (!item) return '';
 
       const { grade10 } = computeSessionGrade(sess);
-      const hasSubitemsPattern = splitStatementIntoSubitems(item.statement) !== null;
 
       return `
         <div class="space-y-4">
-          <!-- Session Navigation Strip -->
-          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 space-y-3">
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-bold text-sm break-words">
                 ${escapeHTML(sess.subjectName)} • ${escapeHTML(sess.title)}
               </div>
               <div class="flex items-center gap-3">
-                <span class="text-xs font-mono font-bold text-purple-500">Questão ${idx + 1} de ${sess.items.length}</span>
+                <span class="text-xs font-mono font-bold text-pink-500">Questão ${idx + 1} de ${sess.items.length}</span>
                 <button onclick="discardActiveSession('${sess.id}')" class="text-xs font-semibold text-rose-500 hover:underline">
                   ${pendingDeleteKey === `discard_sess_${sess.id}` ? 'Confirmar descarte' : 'Descartar'}
                 </button>
               </div>
             </div>
 
-            <!-- Question Pills -->
             <div class="flex flex-wrap gap-2">
               ${sess.items.map((it, i) => {
                 const isCurrent = i === idx;
-                let pillStyle = 'bg-slate-100 dark:bg-pastel-darkElevated text-slate-600 dark:text-slate-300 border-transparent';
+                let pillStyle = 'bg-pastel-lightSub dark:bg-pastel-darkElevated text-neutral-600 dark:text-neutral-300 border-transparent';
                 if (it.status === 'correct') pillStyle = 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/40';
-                else if (it.status === 'partial') pillStyle = 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40';
-                else if (it.status === 'basic' || it.status === 'logic') pillStyle = 'bg-rose-500/20 text-rose-600 dark:text-rose-300 border-rose-500/40';
+                else if (it.status === 'partial') pillStyle = 'bg-pink-500/20 text-pink-600 dark:text-pink-300 border-pink-500/40';
+                else if (it.status === 'basic') pillStyle = 'bg-rose-500/20 text-rose-600 dark:text-rose-300 border-rose-500/40';
+                else if (it.status === 'logic') pillStyle = 'bg-purple-500/20 text-purple-600 dark:text-purple-300 border-purple-500/40';
 
                 if (isCurrent) {
                   pillStyle += ' ring-2 ring-pink-500 font-extrabold';
@@ -2059,41 +2257,31 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
-          <!-- Two-Column Workspace: Question Card + Surgical Support -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <!-- Left 2 Columns: Question Statement, Gabarito & Grading -->
-            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 space-y-5 min-w-0">
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-extrabold bg-purple-600 text-white">${escapeHTML(item.code)}</span>
-                  <span class="text-xs font-mono font-semibold text-purple-500">Questão ${idx + 1} de ${sess.items.length}</span>
-                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-pastel-darkElevated text-slate-600 dark:text-slate-300 break-words">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-extrabold bg-gradient-to-r from-pink-500 to-purple-500 text-white">${escapeHTML(item.code)}</span>
+                  <span class="text-xs font-mono font-semibold text-pink-500">Questão ${idx + 1} de ${sess.items.length}</span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pastel-lightSub dark:bg-pastel-darkElevated text-neutral-600 dark:text-neutral-300 break-words">
                     ${escapeHTML(item.topic)}
                   </span>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                  ${hasSubitemsPattern ? `
-                    <button onclick="splitCurrentItemABC()" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 hover:bg-purple-500/25 transition">
-                      ✂ Dividir em a, b, c
-                    </button>
-                  ` : ''}
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-mono bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-300">
-                    <span>Peso:</span>
-                    <input type="number" step="0.5" min="0.1" value="${item.weight}" onchange="updateCurrentItemWeight(this.value)" class="w-12 bg-transparent font-bold text-right focus:outline-none" />
-                  </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-mono bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-300">
+                  <span>Peso:</span>
+                  <input type="number" step="0.5" min="0.1" value="${item.weight}" onchange="updateCurrentItemWeight(this.value)" class="w-12 bg-transparent font-bold text-right focus:outline-none" />
                 </div>
               </div>
 
-              <!-- Mathematical Statement -->
-              <div class="text-base sm:text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100 break-words">
+              <div class="text-base sm:text-lg font-medium leading-relaxed text-neutral-800 dark:text-neutral-100 break-words">
                 ${escapeHTML(normalizeLatexText(item.statement))}
               </div>
 
               <!-- Collapsible Gabarito / Resolução Passo a Passo -->
-              <div class="rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated/80 border border-purple-200/60 dark:border-purple-500/15 p-3.5 space-y-2.5">
+              <div class="rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80 border border-pink-200/60 dark:border-purple-500/15 p-3.5 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                     Resolva no tablet primeiro, depois confira o gabarito:
                   </span>
                   <button onclick="sessionUI.showSolution = !sessionUI.showSolution; render()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 hover:bg-purple-500/25 transition">
@@ -2102,12 +2290,13 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 </div>
 
                 ${sessionUI.showSolution ? `
-                  <div class="pt-2 border-t border-purple-200/50 dark:border-purple-500/15 text-sm leading-relaxed text-slate-700 dark:text-slate-200 break-words">
+                  <div class="pt-2.5 border-t border-pink-200/50 dark:border-purple-500/15 text-sm leading-relaxed text-neutral-700 dark:text-neutral-200 break-words space-y-2">
                     ${item.solution
-                      ? escapeHTML(normalizeLatexText(item.solution))
-                      : `<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                          <span>Esta questão veio sem gabarito anexo.</span>
-                          <button onclick="copyToClipboard('Resolva passo a passo em LaTeX ($...$) esta questão:\\n${escapeHTML(item.statement).replace(/'/g, "\\'")}', 'Prompt de resolução copiado!')" class="px-3 py-1.5 rounded-xl font-bold bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/25 text-purple-600 dark:text-purple-300">
+                      ? `<div class="font-bold text-xs uppercase tracking-wider text-emerald-500">Resolução Passo a Passo</div>
+                         <div>${escapeHTML(normalizeLatexText(item.solution))}</div>`
+                      : `<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                          <span>Esta questão veio sem gabarito anexo (use o prompt atualizado na próxima lista para já vir preenchido).</span>
+                          <button onclick="copyToClipboard('Resolva passo a passo em LaTeX ($...$) esta questão:\\n${escapeHTML(item.statement).replace(/'/g, "\\'")}', 'Prompt de resolução copiado!')" class="px-3 py-1.5 rounded-xl font-bold bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 text-pink-600 dark:text-pink-300">
                             Copiar Prompt de Resolução
                           </button>
                         </div>`
@@ -2116,24 +2305,22 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 ` : ''}
               </div>
 
-              <!-- Grading Header -->
               <div class="space-y-3 pt-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-500">
                     ${sess.mode === 'simulado' ? 'Correção da Questão no Simulado' : 'Resultado da Resolução no Tablet'}
                   </span>
                   ${sess.mode === 'simulado' ? `
-                    <span class="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
+                    <span class="text-xs font-mono font-bold text-neutral-600 dark:text-neutral-300">
                       Nota Parcial: <span class="text-pink-500">${grade10.toFixed(1)}</span> / 10,0
                     </span>
                   ` : ''}
                 </div>
 
-                <!-- 4 Outcome Buttons -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <button onclick="chooseOutcome('correct')" class="p-3 rounded-2xl border text-left transition ${
                     item.status === 'correct'
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-700 dark:text-emerald-200'
+                      ? 'bg-emerald-500/25 border-emerald-400 text-emerald-700 dark:text-emerald-200'
                       : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20'
                   }">
                     <div class="text-xs font-extrabold">✓ Acertei (100%)</div>
@@ -2142,8 +2329,8 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
                   <button onclick="chooseOutcome('partial')" class="p-3 rounded-2xl border text-left transition ${
                     sessionUI.pendingOutcome === 'partial' || item.status === 'partial'
-                      ? 'bg-amber-500/20 border-amber-500 text-amber-700 dark:text-amber-200'
-                      : 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20'
+                      ? 'bg-pink-500/25 border-pink-400 text-pink-700 dark:text-pink-200'
+                      : 'bg-pink-500/10 border-pink-500/25 text-pink-700 dark:text-pink-300 hover:bg-pink-500/20'
                   }">
                     <div class="text-xs font-extrabold">% Parcial (50%)</div>
                     <div class="text-[11px] opacity-80 mt-0.5">Erro de conta</div>
@@ -2151,7 +2338,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
                   <button onclick="chooseOutcome('basic')" class="p-3 rounded-2xl border text-left transition ${
                     sessionUI.pendingOutcome === 'basic' || item.status === 'basic'
-                      ? 'bg-rose-500/20 border-rose-500 text-rose-700 dark:text-rose-200'
+                      ? 'bg-rose-500/25 border-rose-400 text-rose-700 dark:text-rose-200'
                       : 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20'
                   }">
                     <div class="text-xs font-extrabold">÷ Erro Mat. Básica</div>
@@ -2160,7 +2347,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
                   <button onclick="chooseOutcome('logic')" class="p-3 rounded-2xl border text-left transition ${
                     sessionUI.pendingOutcome === 'logic' || item.status === 'logic'
-                      ? 'bg-purple-500/20 border-purple-500 text-purple-700 dark:text-purple-200'
+                      ? 'bg-purple-500/25 border-purple-400 text-purple-700 dark:text-purple-200'
                       : 'bg-purple-500/10 border-purple-500/25 text-purple-700 dark:text-purple-300 hover:bg-purple-500/20'
                   }">
                     <div class="text-xs font-extrabold">📖 Erro na Lógica</div>
@@ -2168,32 +2355,31 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   </button>
                 </div>
 
-                <!-- Clean Bottleneck Classifier Drawer (only shown when partial/basic/logic clicked) -->
                 ${sessionUI.pendingOutcome ? `
-                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border border-pink-400/40 space-y-3.5">
+                  <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-400/40 space-y-3.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-500 text-white">
                         ${sessionUI.pendingOutcome === 'partial' ? 'Acerto Parcial (Erro de Conta)' : sessionUI.pendingOutcome === 'basic' ? 'Gargalo em Matemática Básica (+3 ex.)' : 'Trava na Lógica / Teoria'}
                       </span>
-                      <button onclick="sessionUI.pendingOutcome=null; render()" class="text-xs font-semibold text-slate-400 hover:text-slate-200">Cancelar</button>
+                      <button onclick="sessionUI.pendingOutcome=null; render()" class="text-xs font-semibold text-neutral-400 hover:text-neutral-200">Cancelar</button>
                     </div>
 
                     <div>
-                      <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">Qual base matemática travou?</div>
+                      <div class="text-xs font-bold text-neutral-600 dark:text-neutral-300 mb-2">Qual base matemática travou?</div>
                       <div class="flex flex-wrap gap-2">
                         ${state.trackSteps.map(st => `
                           <button type="button" onclick="sessionUI.selectedStepId=${st.id}; render()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                             sessionUI.selectedStepId === st.id
-                              ? 'bg-rose-600 text-white shadow-sm'
-                              : 'bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 text-slate-700 dark:text-slate-300 hover:border-rose-400'
+                              ? 'bg-rose-500 text-white shadow-sm'
+                              : 'bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-300 hover:border-rose-400'
                           }">
                             ${escapeHTML(st.shortLabel)}
                           </button>
                         `).join('')}
                         <button type="button" onclick="sessionUI.selectedStepId='other'; render()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                           sessionUI.selectedStepId === 'other'
-                            ? 'bg-rose-600 text-white shadow-sm'
-                            : 'bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 text-slate-700 dark:text-slate-300 hover:border-rose-400'
+                            ? 'bg-rose-500 text-white shadow-sm'
+                            : 'bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-300 hover:border-rose-400'
                         }">
                           Outro
                         </button>
@@ -2202,17 +2388,17 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
                     ${sessionUI.selectedStepId === 'other' ? `
                       <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Especifique o motivo (não soma +3 ex. na trilha):</label>
-                        <input value="${escapeHTML(sessionUI.otherStepReason)}" oninput="sessionUI.otherStepReason=this.value" placeholder="Ex.: Erro de sinal na última linha, distração na leitura..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/25" />
+                        <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Especifique o motivo (não soma +3 ex. na trilha):</label>
+                        <input value="${escapeHTML(sessionUI.otherStepReason)}" oninput="sessionUI.otherStepReason=this.value" placeholder="Ex.: Erro de sinal na última linha, distração na leitura..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
                       </div>
                     ` : ''}
 
                     <div>
-                      <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Gatilho de 1 Linha (Autoexplicação para não repetir):</label>
-                      <input value="${escapeHTML(sessionUI.triggerNote)}" oninput="sessionUI.triggerNote=this.value" placeholder="Ex.: Conferir condição de existência do logaritmando (> 0) antes de resolver" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-pastel-darkCard border border-purple-200 dark:border-purple-500/25" />
+                      <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Gatilho de 1 Linha (Autoexplicação para não repetir):</label>
+                      <input value="${escapeHTML(sessionUI.triggerNote)}" oninput="sessionUI.triggerNote=this.value" placeholder="Ex.: Conferir condição de existência do logaritmando (> 0) antes de resolver" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
                     </div>
 
-                    <button onclick="confirmBottleneckClassification()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-500 transition">
+                    <button onclick="confirmBottleneckClassification()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 transition">
                       Salvar Classificação & Agendar Revisão D+2
                     </button>
                   </div>
@@ -2220,32 +2406,31 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
-            <!-- Right Column: Surgical Support (Clean Buttons Only — No Giant Prompt Text) -->
-            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/80 dark:border-purple-500/20 flex flex-col justify-between gap-5 min-w-0">
+            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 flex flex-col justify-between gap-5 min-w-0">
               <div class="space-y-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-500 flex items-center justify-center font-extrabold shrink-0">
+                  <div class="w-10 h-10 rounded-2xl bg-pink-500/15 text-pink-500 flex items-center justify-center font-extrabold shrink-0">
                     ✦
                   </div>
                   <div>
                     <h3 class="font-extrabold text-sm">Apoio Cirúrgico de Destravamento</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Copie o prompt exato desta questão sem poluir a tela.</p>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400">Copie o prompt exato desta questão sem poluir a tela.</p>
                   </div>
                 </div>
 
-                <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
                   Travou em algum passo? Use os botões abaixo para copiar o pedido cirúrgico ao <strong>NotebookLM</strong> ou consultar suas notas teóricas no <strong>Obsidian</strong>.
                 </p>
               </div>
 
               <div class="space-y-2.5">
-                <button onclick="copyToClipboard(buildSurgicalHelpPrompt(getActiveSession().items[getActiveSession().currentIndex], '${escapeHTML(sess.subjectName).replace(/'/g, "\\'")}'), 'Prompt cirúrgico copiado!')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">
+                <button onclick="copyToClipboard(buildSurgicalHelpPrompt(getActiveSession().items[getActiveSession().currentIndex], '${escapeHTML(sess.subjectName).replace(/'/g, "\\'")}'), 'Prompt cirúrgico copiado!')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
                   Copiar Prompt desta Questão
                 </button>
-                <button onclick="copyToClipboard(buildSurgicalHelpPrompt(getActiveSession().items[getActiveSession().currentIndex], '${escapeHTML(sess.subjectName).replace(/'/g, "\\'")}'), 'Copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-pastel-darkElevated border border-purple-200/70 dark:border-purple-500/20 hover:border-purple-400 transition">
+                <button onclick="copyToClipboard(buildSurgicalHelpPrompt(getActiveSession().items[getActiveSession().currentIndex], '${escapeHTML(sess.subjectName).replace(/'/g, "\\'")}'), 'Copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/70 dark:border-purple-500/20 hover:border-pink-400 transition">
                   Copiar & Abrir NotebookLM ↗
                 </button>
-                <button onclick="window.open('obsidian://open', '_blank')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-pink-500/10 text-pink-600 dark:text-pink-300 border border-pink-500/25 hover:bg-pink-500/20 transition">
+                <button onclick="window.open('obsidian://open', '_blank')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/25 hover:bg-purple-500/20 transition">
                   Abrir Guia no Obsidian ↗
                 </button>
               </div>
@@ -2259,11 +2444,11 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       return `
         <div class="space-y-6">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 mb-2">
               Jornada Progressiva • Demana (Pré-Cálculo) • Iezzi (FME) • Stewart
             </span>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Trilha de Nivelamento em Matemática Básica</h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
               Cada degrau indica exatamente <strong>qual lista de livro resolver no tablet</strong>. Cada trava registrada nas matérias soma <strong>+3 exercícios de reforço</strong> no degrau correspondente.
             </p>
           </div>
@@ -2276,10 +2461,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               const hasReinforcement = (step.reinforcement || 0) > 0;
 
               return `
-                <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border ${hasReinforcement ? 'border-rose-400/50' : 'border-purple-200/70 dark:border-purple-500/20'} space-y-4">
+                <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border ${hasReinforcement ? 'border-rose-400/50' : 'border-pink-200/70 dark:border-purple-500/20'} space-y-4">
                   <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="flex items-start gap-3.5 min-w-0">
-                      <div class="w-9 h-9 rounded-full ${hasReinforcement ? 'bg-rose-500 text-white' : 'bg-purple-600 text-white'} font-mono font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      <div class="w-9 h-9 rounded-full ${hasReinforcement ? 'bg-rose-500 text-white' : 'bg-gradient-to-br from-pink-500 to-purple-500 text-white'} font-mono font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
                         0${step.id}
                       </div>
                       <div class="min-w-0">
@@ -2294,23 +2479,23 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                      <button onclick="copyToClipboard(buildTrackStepPrompt(state.trackSteps[${step.id - 1}]), 'Prompt do Degrau 0${step.id} copiado!')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-pastel-darkElevated border border-purple-200/70 dark:border-purple-500/20 hover:border-purple-400 transition">
+                      <button onclick="copyToClipboard(buildTrackStepPrompt(state.trackSteps[${step.id - 1}]), 'Prompt do Degrau 0${step.id} copiado!')" class="px-3 py-2 rounded-xl text-xs font-bold bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/70 dark:border-purple-500/20 hover:border-pink-400 transition">
                         Copiar Prompt
                       </button>
-                      <button onclick="copyToClipboard(buildTrackStepPrompt(state.trackSteps[${step.id - 1}]), 'Prompt copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="px-3 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">
+                      <button onclick="copyToClipboard(buildTrackStepPrompt(state.trackSteps[${step.id - 1}]), 'Prompt copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
                         Treinar no NotebookLM ↗
                       </button>
                     </div>
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated/80 border border-purple-200/50 dark:border-purple-500/15">
+                    <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80 border border-pink-200/50 dark:border-purple-500/15">
                       <div class="text-[11px] font-extrabold uppercase tracking-wider text-purple-500 mb-1">Lista Recomendada para o Tablet</div>
-                      <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 break-words">${escapeHTML(step.recommendedList)}</div>
+                      <div class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-200 break-words">${escapeHTML(step.recommendedList)}</div>
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated/80 border border-purple-200/50 dark:border-purple-500/15">
+                    <div class="p-3.5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/80 border border-pink-200/50 dark:border-purple-500/15">
                       <div class="text-[11px] font-extrabold uppercase tracking-wider text-pink-500 mb-1">O que focar para destravar</div>
-                      <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 break-words">${escapeHTML(step.focus)}</div>
+                      <div class="text-xs sm:text-sm text-neutral-700 dark:text-neutral-200 break-words">${escapeHTML(step.focus)}</div>
                     </div>
                   </div>
 
@@ -2323,11 +2508,11 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <div class="flex-1 min-w-[200px] space-y-1.5">
                       <div class="flex items-center justify-between text-xs">
-                        <span class="text-slate-500 dark:text-slate-400">Prática concluída no degrau</span>
+                        <span class="text-neutral-500 dark:text-neutral-400">Prática concluída no degrau</span>
                         <span class="font-mono font-bold">${done} / ${totalQuota} ex. (${step.baseQuota} base + ${step.reinforcement} reforço)</span>
                       </div>
-                      <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                        <div class="h-full rounded-full bg-gradient-to-r from-pink-400 to-purple-500 transition-all duration-300" style="width: ${pct}%"></div>
+                      <div class="w-full h-2 rounded-full bg-pink-200/60 dark:bg-neutral-800 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-purple-500 transition-all duration-300" style="width: ${pct}%"></div>
                       </div>
                     </div>
 
@@ -2356,34 +2541,33 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       return `
         <div class="space-y-6">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 mb-2">
               Consolidação de Memória & Autoexplicação
             </span>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Estratégia, Revisão Espaçada & Gatilhos</h1>
           </div>
 
-          <!-- Spaced Repetition Queue -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-extrabold">Fila de Revisão Espaçada (D+2 → D+7 → D+21)</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Questões onde você travou voltam aqui para re-tentativa sem consulta.</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Questões onde você travou voltam aqui para re-tentativa sem consulta.</p>
               </div>
               ${dueCount > 0 ? `
-                <button onclick="startSpacedReviewSession()" class="px-4 py-2 rounded-2xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-500 transition">
+                <button onclick="startSpacedReviewSession()" class="px-4 py-2 rounded-2xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 transition">
                   ▶ Re-tentar ${dueCount} ${dueCount === 1 ? 'questão vencida' : 'questões vencidas'} agora
                 </button>
               ` : ''}
             </div>
 
             ${reviewQueue.length === 0 ? `
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nenhuma questão na fila de revisão espaçada no momento.</p>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhuma questão na fila de revisão espaçada no momento.</p>
             ` : `
               <div class="space-y-2.5">
                 ${reviewQueue.map(ex => {
                   const isDue = ex.nextReviewDate <= today;
                   return `
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border ${isDue ? 'border-rose-400/50' : 'border-purple-200/50 dark:border-purple-500/15'} flex flex-wrap items-center justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border ${isDue ? 'border-rose-400/50' : 'border-pink-200/50 dark:border-purple-500/15'} flex flex-wrap items-center justify-between gap-3">
                       <div class="min-w-0 space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${isDue ? 'bg-rose-500 text-white' : 'bg-purple-500/15 text-purple-500'}">
@@ -2391,7 +2575,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                           </span>
                           <span class="font-bold text-sm break-words">${escapeHTML(ex.subjectName)} • ${escapeHTML(ex.listTitle)} (${escapeHTML(ex.code)})</span>
                         </div>
-                        ${ex.triggerNote ? `<div class="text-xs text-slate-500 dark:text-slate-400 break-words">Gatilho: "${escapeHTML(ex.triggerNote)}"</div>` : ''}
+                        ${ex.triggerNote ? `<div class="text-xs text-neutral-500 dark:text-neutral-400 break-words">Gatilho: "${escapeHTML(ex.triggerNote)}"</div>` : ''}
                       </div>
                       <button onclick="advanceSpacedReview('${ex.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 transition shrink-0">
                         ✓ Marcar Revisado
@@ -2403,20 +2587,19 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             `}
           </div>
 
-          <!-- 1-Line Trigger Library -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">Biblioteca de Gatilhos de 1 Linha (${state.triggers.length})</h2>
               ${state.triggers.length === 0 ? `
-                <p class="text-sm text-slate-500 dark:text-slate-400">Seus gatilhos de autoexplicação salvos durante as listas ou adicionados ao lado aparecerão aqui.</p>
+                <p class="text-sm text-neutral-500 dark:text-neutral-400">Seus gatilhos de autoexplicação salvos durante as listas ou adicionados ao lado aparecerão aqui.</p>
               ` : `
                 <div class="space-y-2.5">
                   ${state.triggers.map(t => `
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200/50 dark:border-purple-500/15 flex items-start justify-between gap-3">
+                    <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/50 dark:border-purple-500/15 flex items-start justify-between gap-3">
                       <div class="min-w-0 space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-purple-500/15 text-purple-500">${escapeHTML(t.subjectName)}</span>
-                          <span class="text-[11px] font-mono text-slate-400">${escapeHTML(t.stepLabel)}</span>
+                          <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-pink-500/15 text-pink-500">${escapeHTML(t.subjectName)}</span>
+                          <span class="text-[11px] font-mono text-neutral-400">${escapeHTML(t.stepLabel)}</span>
                         </div>
                         <div class="text-sm font-semibold break-words">${escapeHTML(t.rule)}</div>
                       </div>
@@ -2429,25 +2612,25 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               `}
             </div>
 
-            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">+ Novo Gatilho de 1 Linha</h2>
               <form onsubmit="addTriggerManual(event)" class="space-y-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Matéria</label>
-                  <input name="subjectName" placeholder="Ex.: Cálculo I" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20" />
+                  <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Matéria</label>
+                  <input name="subjectName" placeholder="Ex.: Cálculo I" class="w-full px-3.5 py-2 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Base Relacionada</label>
-                  <select name="stepLabel" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20">
+                  <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Base Relacionada</label>
+                  <select name="stepLabel" class="w-full px-3.5 py-2 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20">
                     ${state.trackSteps.map(s => `<option value="${escapeHTML(s.shortLabel)}">${escapeHTML(s.shortLabel)}</option>`).join('')}
                     <option value="Outro">Outro</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Regra em 1 Linha *</label>
-                  <textarea name="rule" rows="3" required placeholder="Ex.: Em limite 0/0 com raiz, multiplicar numerador e denominador pelo conjugado." class="w-full p-3 rounded-xl text-sm bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/20"></textarea>
+                  <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Regra em 1 Linha *</label>
+                  <textarea name="rule" rows="3" required placeholder="Ex.: Em limite 0/0 com raiz, multiplicar numerador e denominador pelo conjugado." class="w-full p-3 rounded-xl text-sm bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20"></textarea>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-2xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">
+                <button type="submit" class="w-full py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
                   Salvar Gatilho
                 </button>
               </form>
@@ -2458,7 +2641,6 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
     }
 
     function renderDatabaseView() {
-      // Group exercises by subject + listTitle
       const groups = {};
       state.exercises.forEach(ex => {
         const key = `${ex.subjectName}|||${ex.listTitle}`;
@@ -2478,20 +2660,19 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
-          <!-- Backup & Reset Controls -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="min-w-0">
                 <h2 class="text-base font-extrabold">Sincronização & Segurança dos Seus Dados</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                   Seus registros ficam salvos localmente em <code class="font-mono">${STORAGE_KEY}</code> e são preservados automaticamente sempre que você subir atualizações no GitHub Pages.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2.5">
-                <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 transition">
+                <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
                   ↓ Exportar Backup (.json)
                 </button>
-                <label class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-pastel-darkElevated border border-purple-200 dark:border-purple-500/25 cursor-pointer hover:border-purple-400 transition">
+                <label class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/25 cursor-pointer hover:border-pink-400 transition">
                   ↑ Restaurar JSON
                   <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
                 </label>
@@ -2502,20 +2683,19 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
-          <!-- Grouped Lists History -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-purple-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Listas & Registros Salvos (${state.exercises.length} questões)</h2>
             ${groupList.length === 0 ? `
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nenhum exercício registrado no banco ainda.</p>
+              <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhum exercício registrado no banco ainda.</p>
             ` : `
               <div class="space-y-4">
                 ${groupList.map(grp => {
                   const delGrpKey = `del_grp_${grp.subjectName}_${grp.listTitle}`;
                   return `
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pastel-darkElevated border border-purple-200/60 dark:border-purple-500/15 space-y-3">
-                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-purple-200/50 dark:border-purple-500/15">
+                    <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/15 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-pink-200/50 dark:border-purple-500/15">
                         <div class="min-w-0">
-                          <span class="text-xs font-bold text-purple-500">${escapeHTML(grp.subjectName)}</span>
+                          <span class="text-xs font-bold text-pink-500">${escapeHTML(grp.subjectName)}</span>
                           <h3 class="font-extrabold text-sm break-words">${escapeHTML(grp.listTitle)}</h3>
                         </div>
                         <button onclick="deleteExerciseGroup('${escapeHTML(grp.listTitle).replace(/'/g, "\\'")}', '${escapeHTML(grp.subjectName).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">
@@ -2532,12 +2712,12 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                                 <span class="font-semibold">${escapeHTML(item.topic)}</span>
                                 <span class="px-2 py-0.5 rounded-full font-bold ${
                                   item.status === 'correct' ? 'bg-emerald-500/15 text-emerald-500' :
-                                  item.status === 'partial' ? 'bg-amber-500/15 text-amber-500' : 'bg-rose-500/15 text-rose-500'
+                                  item.status === 'partial' ? 'bg-pink-500/15 text-pink-500' : 'bg-rose-500/15 text-rose-500'
                                 }">
                                   ${item.status === 'correct' ? 'Sem trava' : item.status === 'partial' ? 'Parcial' : 'Travou'}
                                 </span>
                               </div>
-                              <div class="text-slate-600 dark:text-slate-300 break-words">${escapeHTML(normalizeLatexText(item.statement))}</div>
+                              <div class="text-neutral-600 dark:text-neutral-300 break-words">${escapeHTML(normalizeLatexText(item.statement))}</div>
                             </div>
                             <button onclick="deleteExerciseItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg font-bold text-rose-500 hover:bg-rose-500/15 transition shrink-0">
                               ${pendingDeleteKey === `del_ex_${item.id}` ? 'Confirmar' : 'Excluir'}
