@@ -101,7 +101,7 @@
       </div>
       <div class="min-w-0">
         <div class="font-extrabold text-base tracking-tight leading-tight">Nimykss</div>
-        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v3.0</span></div>
+        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.1</span></div>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
@@ -121,7 +121,7 @@
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-lg tracking-tight leading-none">Nimykss</div>
-          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v3.0</span></div>
+          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.1</span></div>
         </div>
       </div>
 
@@ -213,7 +213,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & DEFAULT CLEAN SCHEMA
     // =========================================================================
-    const APP_VERSION = 'v3.0';
+    const APP_VERSION = 'v2.9.1';
     const STORAGE_KEY = 'nimykss_study_lab_db';
     const LEGACY_KEYS = ['nimykss_active_ecosystem_v2', 'nimykss_active_ecosystem_v1'];
 
@@ -300,7 +300,7 @@
 
     function createEmptyState() {
       return {
-        schemaVersion: 3.0,
+        schemaVersion: 2.91,
         theme: 'dark',
         activeTab: 'dashboard',
         selectedSubjectId: null,
@@ -346,7 +346,7 @@
         const merged = {
           ...base,
           ...parsed,
-          schemaVersion: 3.0,
+          schemaVersion: 2.91,
           subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
           exams: Array.isArray(parsed.exams) ? parsed.exams : [],
           exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [],
@@ -406,7 +406,7 @@
       customSubjectName: '',
       title: 'Simulado P2 — Treino',
       rawPaste: '',
-      revealRawPaste: false,
+      autoSplitSubitems: true,
       quickCount: 5,
       quickTopic: 'Geral',
       showSolution: false,
@@ -549,7 +549,7 @@
     }
 
     // =========================================================================
-    // 4. INTELLIGENT NOTEBOOKLM PARSER (ALWAYS AUTO-SPLITS (a),(b),(c) + EXTRACTS GABARITO)
+    // 4. INTELLIGENT NOTEBOOKLM PARSER (AUTO-SPLITS (a),(b),(c) + EXTRACTS GABARITO)
     // =========================================================================
     function mapSlugToStepId(slugRaw) {
       const s = String(slugRaw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -564,18 +564,15 @@
       return 1;
     }
 
-    function splitTextBySubitemMarkers(rawBlock) {
-      const clean = String(rawBlock || '').trim();
+    function splitStatementIntoSubitems(statement) {
+      const clean = String(statement || '').trim();
       if (!clean) return null;
-
-      // Match (a), (b), (c), (d), (e) at start of string or preceded by whitespace, semicolon, colon, or period
       const markerRegex = /(?:^|[\s;:.])\(([a-e])\)\s+/gi;
       const matches = [];
       let m;
       while ((m = markerRegex.exec(clean)) !== null) {
         const letter = m[1].toLowerCase();
         const parenPos = clean.indexOf(`(${m[1]})`, m.index);
-        // Avoid duplicate matches at the exact same position
         if (!matches.some(existing => existing.pos === parenPos)) {
           matches.push({ letter, pos: parenPos });
         }
@@ -592,20 +589,19 @@
         const end = i + 1 < matches.length ? matches[i + 1].pos : clean.length;
         let body = clean.slice(start, end).trim();
         body = body.replace(/;\s*$/, '').trim();
-        const combined = intro ? `${intro} ${body}` : body;
+        const fullStatement = intro ? `${intro} ${body}` : body;
         subitems.push({
           letter: matches[i].letter,
-          text: combined
+          statement: fullStatement
         });
       }
       return subitems;
     }
 
-    function parseNotebookLMText(rawText) {
+    function parseNotebookLMText(rawText, autoSplitSubitems = true) {
       const text = normalizeLatexText(rawText || '').trim();
       if (!text) return [];
 
-      // Split into individual raw question records even when NotebookLM joins them on one line
       const recordStartRegex = /(?:^|\n|\s+)(?:\|\s*)?(Q?\d+[a-z]?)\s*\|\s*([^|\n]{1,90}?)\s*\|/gi;
       const boundaries = [];
       let match;
@@ -643,7 +639,7 @@
 
         if (parts.length >= 3) {
           const rawId = parts[0].replace(/^quest[aã]o\s*/i, '').trim();
-          qCode = /^q/i.test(rawId) ? rawId.toUpperCase() : `Q${rawId}`;
+          qCode = /^q/i.test(rawId) ? rawId.toUpperCase().replace(/^Q(\d+)([A-Z])$/, 'Q$1$2') : `Q${rawId}`;
           qCode = qCode.replace(/^(Q\d+)([A-Z])$/, (_, p1, p2) => `${p1}${p2.toLowerCase()}`);
 
           topic = parts[1] || 'Geral';
@@ -653,9 +649,9 @@
           const stmtChunks = [];
 
           for (const col of remaining) {
-            const pesoMatch = col.match(/^peso\s*:\s*([\d.,]+)/i);
-            const gabMatch = col.match(/^(?:gabarito|resolu[cç][aã]o|solu[cç][aã]o|resposta)\s*:\s*(.+)/is);
-
+            const cleanCol = col.replace(/^\*+|\*+$/g, '').trim();
+            const pesoMatch = cleanCol.match(/^peso\s*:\s*([\d.,]+)/i);
+            const gabMatch = cleanCol.match(/^(?:gabarito|resolu[cç][aã]o|solu[cç][aã]o|resposta)\s*:?\s*(.+)/is);
             if (pesoMatch) {
               const parsedW = parseFloat(pesoMatch[1].replace(',', '.'));
               if (!isNaN(parsedW) && parsedW > 0) {
@@ -663,49 +659,44 @@
                 hasExplicitWeight = true;
               }
             } else if (gabMatch) {
-              solution = gabMatch[1].trim();
+              solution = gabMatch[1].replace(/^\*+/, '').trim();
             } else {
-              // Check if "Gabarito:" was appended inside the same column without a pipe separator
-              const inlineGabSplit = col.split(/\b(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)\s*:\s*/i);
-              let mainPart = inlineGabSplit[0].trim();
-              if (inlineGabSplit.length > 1) {
-                solution = inlineGabSplit.slice(1).join(' ').trim();
+              // Also extract Gabarito if NotebookLM put it in the same column without a pipe
+              const inlineGab = col.split(/\*{0,2}(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)\s*:\*{0,2}\s*/i);
+              let mainCol = inlineGab[0].trim();
+              if (inlineGab.length > 1) {
+                solution = inlineGab.slice(1).join(' ').trim();
               }
-
-              // Check if "peso: X" is at the start or end of mainPart
-              const inlinePeso = mainPart.match(/\bpeso\s*:\s*([\d.,]+)\b/i);
+              const inlinePeso = mainCol.match(/\bpeso\s*:\s*([\d.,]+)\b/i);
               if (inlinePeso) {
                 const parsedW = parseFloat(inlinePeso[1].replace(',', '.'));
                 if (!isNaN(parsedW) && parsedW > 0) {
                   weight = parsedW;
                   hasExplicitWeight = true;
                 }
-                mainPart = mainPart.replace(/\bpeso\s*:\s*[\d.,]+\b/i, '').trim();
+                mainCol = mainCol.replace(/\bpeso\s*:\s*[\d.,]+\b/i, '').trim();
               }
-              if (mainPart) stmtChunks.push(mainPart);
+              if (mainCol) stmtChunks.push(mainCol);
             }
           }
 
           statement = stmtChunks.join(' | ').trim() || parts[3] || '';
         }
 
-        // ALWAYS auto-split (a), (b), (c) into individual items so the user never has to inspect or click!
         const alreadySubitem = /q\d+[a-z]$/i.test(qCode);
-        const subStatements = !alreadySubitem ? splitTextBySubitemMarkers(statement) : null;
-        const subSolutions = (!alreadySubitem && solution) ? splitTextBySubitemMarkers(solution) : null;
+        const subitems = (autoSplitSubitems && !alreadySubitem) ? splitStatementIntoSubitems(statement) : null;
+        const subSolutions = (!alreadySubitem && solution) ? splitStatementIntoSubitems(solution) : null;
 
-        if (subStatements && subStatements.length >= 2) {
-          const subWeight = Number((weight / subStatements.length).toFixed(2));
-          subStatements.forEach((sub, sIdx) => {
-            const matchedSol = subSolutions && subSolutions[sIdx]
-              ? subSolutions[sIdx].text
-              : solution;
+        if (subitems && subitems.length >= 2) {
+          const subWeight = Number((weight / subitems.length).toFixed(2));
+          subitems.forEach((sub, sIdx) => {
+            const matchedSol = subSolutions && subSolutions[sIdx] ? subSolutions[sIdx].statement : solution;
             parsedItems.push({
               id: uid('q'),
               code: `${qCode}${sub.letter}`,
               topic,
               stepId,
-              statement: sub.text,
+              statement: sub.statement,
               weight: subWeight,
               hasExplicitWeight,
               solution: matchedSol,
@@ -744,25 +735,20 @@
     }
 
     // =========================================================================
-    // 5. PROMPT GENERATORS (NOTEBOOKLM — MANDATORY GABARITO + EXPLICIT a/b LINES)
+    // 5. PROMPT GENERATORS (NOTEBOOKLM)
     // =========================================================================
     function buildListExtractorPrompt(subjectName, mode) {
-      const tipo = mode === 'simulado'
-        ? 'um simulado inédito de prova com 5 questões (cada uma com itens (a) e (b), totalizando 10 sub-questões)'
-        : 'os exercícios da lista';
-
+      const tipo = mode === 'simulado' ? 'um simulado inédito de prova com 5 questões (cada uma dividida em itens (a) e (b), totalizando 10 sub-questões)' : 'os exercícios da lista';
       return `Aja como um monitor de exatas da UFABC. Com base nas fontes desta disciplina (${subjectName || 'Matéria'}), gere ${tipo} cobrindo os tópicos principais do material.
 
-REGRAS OBRIGATÓRIAS DE SAÍDA (SIGA À RISCA):
-1. Retorne APENAS as linhas estruturadas abaixo, UMA POR LINHA (com quebra de linha real entre elas), SEM tabelas Markdown, SEM introduções e SEM conclusões.
-2. NUNCA junte itens (a), (b), (c) na mesma linha! Crie uma linha separada para cada subitem (ex.: Q1a, Q1b, Q2a, Q2b), dividindo os pontos para a soma total dar 10.0.
-3. TODA linha DEVE conter obrigatoriamente as 6 colunas separadas por barra vertical (|), incluindo a coluna "Gabarito:" com a resolução passo a passo comentada em LaTeX ($...$):
-
-EXEMPLO EXATO DO FORMATO QUE VOCÊ DEVE SEGUIR:
+REGRAS ESTRITAS DE FORMATAÇÃO (SIGA EXATAMENTE):
+1. Retorne APENAS as linhas das questões, UMA POR LINHA (com quebra de linha real entre elas), SEM tabelas Markdown, SEM introduções e SEM textos antes ou depois.
+2. NUNCA coloque (a), (b), (c) juntos na mesma linha! Crie uma linha separada para cada subitem (Q1a, Q1b, Q2a, Q2b...), dividindo o peso para a soma dar 10.0.
+3. TODA linha DEVE incluir obrigatoriamente a 6ª coluna "Gabarito:" com a resolução passo a passo comentada em LaTeX ($...$). Siga exatamente este modelo:
 Q1a | Funções e Domínio | funcoes | peso: 1.0 | Determine o domínio maximal de $f(x) = \\sqrt{\\ln(2x - 4)}$. | Gabarito: Passo 1: Exigir $2x - 4 > 0 \\implies x > 2$. Passo 2: Exigir $\\ln(2x - 4) \\ge 0 \\implies 2x - 4 \\ge 1 \\implies x \\ge \\frac{5}{2}$. Resposta final: $D(f) = [\\frac{5}{2}, +\\infty)$.
-Q1b | Equação Exponencial | potenciacao | peso: 1.0 | Resolva em $\\mathbb{R}$ a equação $4^x - 5 \\cdot 2^{x+1} + 16 = 0$. | Gabarito: Passo 1: Reescrever como $(2^x)^2 - 10 \\cdot 2^x + 16 = 0$. Passo 2: Substituir $y = 2^x$, obtendo $y^2 - 10y + 16 = 0 \\implies y = 2$ ou $y = 8$. Passo 3: Voltar para $x$: $2^x = 2 \\implies x = 1$ e $2^x = 8 \\implies x = 3$. Resposta final: $S = \\{1, 3\\}$.
+Q1b | Equação Exponencial | potenciacao | peso: 1.0 | Resolva em $\\mathbb{R}$ a equação $4^x - 5 \\cdot 2^{x+1} + 16 = 0$. | Gabarito: Passo 1: Reescrever como $(2^x)^2 - 10 \\cdot 2^x + 16 = 0$. Passo 2: Fazer $y = 2^x \\implies y^2 - 10y + 16 = 0 \\implies y = 2$ ou $y = 8$. Resposta final: $S = \\{1, 3\\}$.
 
-4. Para a 3ª coluna (slug da base), escolha APENAS uma destas opções:
+4. Para "slug_base", escolha APENAS uma destas palavras-chave conforme a base matemática mais exigida:
 fracoes | fatoracao | potenciacao | equacoes | funcoes | trigonometria`;
     }
 
@@ -939,23 +925,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       render();
     }
 
-    function handlePasteInput(val) {
-      sessionUI.rawPaste = val;
-      // Keep raw paste shielded by default so the user never sees any gabarito accidentally
-      sessionUI.revealRawPaste = false;
-      render();
-    }
-
-    function clearPastedText() {
-      sessionUI.rawPaste = '';
-      sessionUI.revealRawPaste = false;
-      render();
-    }
-
     function startSessionFromPaste() {
-      const items = parseNotebookLMText(sessionUI.rawPaste);
+      const items = parseNotebookLMText(sessionUI.rawPaste, true);
       if (items.length === 0) {
-        showToast('Cole a resposta do NotebookLM antes de iniciar.', 'error');
+        showToast('Cole pelo menos uma questão no formato do NotebookLM.', 'error');
         return;
       }
 
@@ -978,11 +951,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       state.activeSessions.push(newSession);
       state.currentSessionId = newSession.id;
       sessionUI.rawPaste = '';
-      sessionUI.revealRawPaste = false;
       sessionUI.showSolution = false;
       sessionUI.pendingOutcome = null;
       saveState();
-      showToast(`${items.length} ${items.length === 1 ? 'questão carregada' : 'questões carregadas'} (itens a/b/c já separados)!`);
+      showToast(`${items.length} ${items.length === 1 ? 'questão carregada' : 'questões carregadas'}!`);
       render();
     }
 
@@ -1418,6 +1390,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         ? state.simulados.filter(s => s.subjectId === filterSubject.id || s.subjectName === filterSubject.name)
         : state.simulados;
 
+      // 1. Breakdown bars by subject (or by topic if viewing inside a single subject)
       let barRows = [];
       if (filterSubject) {
         const byTopic = {};
@@ -1441,6 +1414,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           };
         });
       } else {
+        // Global + per subject
         const subjectsToPlot = state.subjects.length > 0
           ? state.subjects.map(s => ({ id: s.id, name: s.name }))
           : Array.from(new Set(exercisesPool.map(e => e.subjectName))).map(name => ({ id: null, name }));
@@ -1462,6 +1436,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         });
       }
 
+      // 2. Chronological Autonomy Curve (grouped by date or session)
       const byDate = {};
       exercisesPool.forEach(ex => {
         const d = ex.date || todayISO();
@@ -1477,6 +1452,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
         count: byDate[d].total
       }));
 
+      // Build SVG line chart coordinates
       const svgW = 420;
       const svgH = 150;
       const padL = 32;
@@ -1509,6 +1485,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.02" />
               </linearGradient>
             </defs>
+            <!-- Horizontal guide lines -->
             ${[0, 50, 75, 100].map(val => {
               const gy = padT + plotH - (val / 100) * plotH;
               const isTarget = val === 75;
@@ -1552,6 +1529,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               <h2 class="text-base font-extrabold">Gráfico de Autonomia & Diagnóstico de Erros</h2>
               <p class="text-xs text-neutral-500 dark:text-neutral-400">Proporção entre questões resolvidas sozinha vs. pontos de trava.</p>
             </div>
+            <!-- Pastel Legend -->
             <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Sem trava</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span>Parcial</span>
@@ -1561,6 +1539,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+            <!-- Left: Stacked Pastel Autonomy Bars -->
             <div class="space-y-3">
               ${barRows.length === 0 ? `
                 <div class="p-5 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated/70 text-xs text-neutral-500 dark:text-neutral-400">
@@ -1595,6 +1574,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               ` : ''}
             </div>
 
+            <!-- Right: SVG Evolution Curve -->
             <div class="p-3.5 rounded-2xl bg-pastel-lightSub/80 dark:bg-pastel-darkElevated/70 border border-pink-200/60 dark:border-purple-500/15">
               <div class="flex items-center justify-between text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1">
                 <span>Evolução Diária de Autonomia</span>
@@ -1687,6 +1667,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </button>
           </div>
 
+          <!-- Header Card -->
           <div class="p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 shadow-sm space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="min-w-0">
@@ -1726,8 +1707,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- Subject Autonomy Chart -->
           ${buildAutonomyChartCard(subject)}
 
+          <!-- Provas da Matéria (Editáveis) -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="text-base font-extrabold">Cronograma de Provas (${escapeHTML(subject.name)})</h2>
@@ -1764,6 +1747,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             `}
           </div>
 
+          <!-- Simulados (Em Andamento e Concluídos) -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Simulados & Sessões Atreladas</h2>
 
@@ -1822,6 +1806,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             ` : ''}
           </div>
 
+          <!-- Listas de Exercícios da Matéria -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Listas & Sessões Concluídas (${listEntries.length})</h2>
             ${listEntries.length === 0 ? `
@@ -1867,6 +1852,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
       return `
         <div class="space-y-6">
+          <!-- Header -->
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 mb-2">
@@ -1881,6 +1867,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- KPI Row -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Autonomia Global</div>
@@ -1904,8 +1891,10 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- Autonomy & Evolution Chart -->
           ${buildAutonomyChartCard(null)}
 
+          <!-- Minhas Disciplinas + Cadastro Rápido -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <div class="flex items-center justify-between gap-2">
@@ -1957,6 +1946,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               `}
             </div>
 
+            <!-- Add Subject Form -->
             <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">+ Adicionar Disciplina</h2>
               <form onsubmit="addSubject(event)" class="space-y-3">
@@ -1991,6 +1981,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- Planejador Reverso de Provas -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-extrabold">Planejador Reverso de Provas (Datas Editáveis)</h2>
@@ -2035,7 +2026,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
     function renderSessionView() {
       const activeSession = getActiveSession();
       const previewItems = sessionUI.rawPaste.trim()
-        ? parseNotebookLMText(sessionUI.rawPaste)
+        ? parseNotebookLMText(sessionUI.rawPaste, true)
         : [];
       const withSolutionCount = previewItems.filter(i => i.solution && i.solution.length > 0).length;
 
@@ -2044,6 +2035,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
       return `
         <div class="space-y-6">
+          <!-- Top Header -->
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300 mb-2">
@@ -2063,6 +2055,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             ` : ''}
           </div>
 
+          <!-- Multi-Session Switcher Bar -->
           ${state.activeSessions.length > 0 ? `
             <div class="p-3.5 rounded-2xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 flex flex-wrap items-center gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-neutral-400 mr-1">Em Andamento (${state.activeSessions.length}):</span>
@@ -2083,6 +2076,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           ` : ''}
 
+          <!-- Active Session Player -->
           ${activeSession ? renderActiveSessionPlayer(activeSession) : ''}
 
           <!-- New Session / Simulado Builder Card -->
@@ -2090,7 +2084,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-lg font-extrabold">${activeSession ? '+ Abrir Outra Lista ou Simulado Paralelo' : 'Iniciar Nova Lista ou Simulado'}</h2>
-                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Itens (a), (b), (c) são desmembrados automaticamente e o gabarito fica oculto até você resolver.</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Você pode manter vários simulados e listas abertos ao mesmo tempo para matérias diferentes.</p>
               </div>
               <div class="inline-flex p-1 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/20">
                 <button onclick="sessionUI.mode='lista'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'lista' ? 'bg-white dark:bg-pastel-darkCard text-purple-600 dark:text-purple-300 shadow-sm' : 'text-neutral-500'}">
@@ -2102,6 +2096,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
+            <!-- Subject & Title Inputs -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Disciplina</label>
@@ -2122,12 +2117,12 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
-            <!-- Zero-Spoiler NotebookLM Prompt & Paste Box -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-pink-50/70 dark:bg-pastel-darkElevated/80 border border-pink-200/80 dark:border-purple-500/20 space-y-3.5">
+            <!-- NotebookLM Prompt Copy & Paste Extractor -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-pink-50/70 dark:bg-pastel-darkElevated/80 border border-pink-200/80 dark:border-purple-500/20 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-extrabold text-pink-700 dark:text-pink-200">1. Gerar & Colar do NotebookLM (Anti-Spoiler Ativo)</div>
-                  <div class="text-xs text-neutral-500 dark:text-neutral-400">Copie o prompt, clique no botão de copiar do NotebookLM e cole abaixo sem precisar ler o gabarito.</div>
+                  <div class="text-sm font-extrabold text-pink-700 dark:text-pink-200">1. Extrator via NotebookLM (com Gabarito & LaTeX)</div>
+                  <div class="text-xs text-neutral-500 dark:text-neutral-400">Copie o prompt, cole no seu caderno do NotebookLM e traga a resposta para cá.</div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Cole no NotebookLM.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-300 dark:border-purple-500/30 text-pink-700 dark:text-pink-200 hover:border-pink-500 transition">
@@ -2139,65 +2134,32 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 </div>
               </div>
 
-              ${sessionUI.rawPaste.trim() && !sessionUI.revealRawPaste ? `
-                <!-- Spoiler Shield Active -->
-                <div class="p-4 rounded-2xl bg-white dark:bg-pastel-darkCard border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
-                  <div class="space-y-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
-                        🔒 Texto colado protegido contra spoiler
-                      </span>
-                      <span class="text-xs font-mono font-bold text-pink-500">
-                        ${previewItems.length} ${previewItems.length === 1 ? 'questão detectada' : 'questões detectadas'}
-                      </span>
-                      ${withSolutionCount > 0 ? `
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-600 dark:text-purple-300">
-                          ✓ ${withSolutionCount} com gabarito oculto pronto
-                        </span>
-                      ` : ''}
-                    </div>
-                    <p class="text-[11px] text-neutral-500 dark:text-neutral-400">
-                      Os itens (a), (b), (c) já foram separados automaticamente e as resoluções ficarão escondidas até você clicar em "Ver Gabarito" durante a prova.
-                    </p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" onclick="sessionUI.revealRawPaste=true; render()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-pastel-lightSub dark:bg-pastel-darkElevated text-neutral-600 dark:text-neutral-300 hover:border-pink-400 border border-transparent">
-                      Espiar texto
-                    </button>
-                    <button type="button" onclick="clearPastedText()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10">
-                      Limpar
-                    </button>
-                  </div>
-                </div>
-              ` : `
-                <div class="space-y-2">
-                  <textarea
-                    rows="4"
-                    oninput="handlePasteInput(this.value)"
-                    placeholder="Clique aqui e aperte Ctrl+V para colar a resposta do NotebookLM (o texto será ocultado automaticamente assim que você colar para não mostrar o gabarito)..."
-                    class="w-full p-3.5 rounded-2xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 focus:outline-none focus:border-pink-500"
-                  >${escapeHTML(sessionUI.rawPaste)}</textarea>
-                  ${sessionUI.rawPaste.trim() ? `
-                    <div class="flex justify-end">
-                      <button type="button" onclick="sessionUI.revealRawPaste=false; render()" class="text-xs font-bold text-pink-500 hover:underline">
-                        🔒 Ocultar texto novamente
-                      </button>
-                    </div>
-                  ` : ''}
-                </div>
-              `}
+              <textarea
+                rows="4"
+                oninput="sessionUI.rawPaste=this.value; render()"
+                placeholder="Cole aqui a saída do NotebookLM (os itens (a), (b), (c) são separados automaticamente e o gabarito fica oculto até você resolver)..."
+                class="w-full p-3.5 rounded-2xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 focus:outline-none focus:border-pink-500"
+              >${escapeHTML(sessionUI.rawPaste)}</textarea>
 
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span class="text-xs text-neutral-500 dark:text-neutral-400">
-                  Separação automática de <strong>(a), (b), (c)</strong> ativada por padrão.
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-semibold text-neutral-600 dark:text-neutral-300">
+                  ✓ Separação automática de itens <strong>(a), (b), (c)</strong> e gabarito oculto ativos
                 </span>
 
-                <button onclick="startSessionFromPaste()" class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-sm hover:opacity-95 transition">
-                  Carregar Questões & Iniciar →
-                </button>
+                <div class="flex items-center gap-3">
+                  ${previewItems.length > 0 ? `
+                    <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+                      ✓ ${previewItems.length} ${previewItems.length === 1 ? 'item reconhecido' : 'itens reconhecidos'} (${withSolutionCount} c/ gabarito)
+                    </span>
+                  ` : ''}
+                  <button onclick="startSessionFromPaste()" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-sm hover:opacity-95 transition">
+                    Carregar Questões & Iniciar →
+                  </button>
+                </div>
               </div>
             </div>
 
+            <!-- Quick Numbered Queue Alternative -->
             <div class="pt-2 border-t border-pink-200/50 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
               <div class="text-xs font-bold text-neutral-500 dark:text-neutral-400">Ou gere uma fila rápida sem colar texto:</div>
               <div class="flex flex-wrap items-center gap-2">
@@ -2222,6 +2184,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
       return `
         <div class="space-y-4">
+          <!-- Session Navigation Strip -->
           <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-bold text-sm break-words">
@@ -2235,6 +2198,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
+            <!-- Question Pills -->
             <div class="flex flex-wrap gap-2">
               ${sess.items.map((it, i) => {
                 const isCurrent = i === idx;
@@ -2257,7 +2221,9 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- Two-Column Workspace: Question Card + Surgical Support -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Left 2 Columns: Question Statement, Gabarito & Grading -->
             <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
@@ -2268,12 +2234,15 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   </span>
                 </div>
 
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-mono bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-300">
-                  <span>Peso:</span>
-                  <input type="number" step="0.5" min="0.1" value="${item.weight}" onchange="updateCurrentItemWeight(this.value)" class="w-12 bg-transparent font-bold text-right focus:outline-none" />
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-mono bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-300">
+                    <span>Peso:</span>
+                    <input type="number" step="0.5" min="0.1" value="${item.weight}" onchange="updateCurrentItemWeight(this.value)" class="w-12 bg-transparent font-bold text-right focus:outline-none" />
+                  </div>
                 </div>
               </div>
 
+              <!-- Mathematical Statement -->
               <div class="text-base sm:text-lg font-medium leading-relaxed text-neutral-800 dark:text-neutral-100 break-words">
                 ${escapeHTML(normalizeLatexText(item.statement))}
               </div>
@@ -2290,12 +2259,11 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 </div>
 
                 ${sessionUI.showSolution ? `
-                  <div class="pt-2.5 border-t border-pink-200/50 dark:border-purple-500/15 text-sm leading-relaxed text-neutral-700 dark:text-neutral-200 break-words space-y-2">
+                  <div class="pt-2 border-t border-pink-200/50 dark:border-purple-500/15 text-sm leading-relaxed text-neutral-700 dark:text-neutral-200 break-words">
                     ${item.solution
-                      ? `<div class="font-bold text-xs uppercase tracking-wider text-emerald-500">Resolução Passo a Passo</div>
-                         <div>${escapeHTML(normalizeLatexText(item.solution))}</div>`
+                      ? escapeHTML(normalizeLatexText(item.solution))
                       : `<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-                          <span>Esta questão veio sem gabarito anexo (use o prompt atualizado na próxima lista para já vir preenchido).</span>
+                          <span>Esta questão veio sem gabarito anexo.</span>
                           <button onclick="copyToClipboard('Resolva passo a passo em LaTeX ($...$) esta questão:\\n${escapeHTML(item.statement).replace(/'/g, "\\'")}', 'Prompt de resolução copiado!')" class="px-3 py-1.5 rounded-xl font-bold bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 text-pink-600 dark:text-pink-300">
                             Copiar Prompt de Resolução
                           </button>
@@ -2305,6 +2273,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 ` : ''}
               </div>
 
+              <!-- Grading Header -->
               <div class="space-y-3 pt-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-500">
@@ -2317,6 +2286,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   ` : ''}
                 </div>
 
+                <!-- 4 Outcome Buttons (Green, Pink, Red, Purple) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <button onclick="chooseOutcome('correct')" class="p-3 rounded-2xl border text-left transition ${
                     item.status === 'correct'
@@ -2355,6 +2325,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   </button>
                 </div>
 
+                <!-- Clean Bottleneck Classifier Drawer -->
                 ${sessionUI.pendingOutcome ? `
                   <div class="p-4 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-400/40 space-y-3.5">
                     <div class="flex items-center justify-between gap-2">
@@ -2406,6 +2377,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
+            <!-- Right Column: Surgical Support (Clean Buttons Only) -->
             <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 flex flex-col justify-between gap-5 min-w-0">
               <div class="space-y-3">
                 <div class="flex items-center gap-3">
@@ -2547,6 +2519,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Estratégia, Revisão Espaçada & Gatilhos</h1>
           </div>
 
+          <!-- Spaced Repetition Queue -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -2587,6 +2560,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             `}
           </div>
 
+          <!-- 1-Line Trigger Library -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">Biblioteca de Gatilhos de 1 Linha (${state.triggers.length})</h2>
@@ -2660,6 +2634,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- Backup & Reset Controls -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="min-w-0">
@@ -2683,6 +2658,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
           </div>
 
+          <!-- Grouped Lists History -->
           <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Listas & Registros Salvos (${state.exercises.length} questões)</h2>
             ${groupList.length === 0 ? `
