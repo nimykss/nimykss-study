@@ -802,6 +802,10 @@
             <span>Restaurar JSON</span>
             <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
           </label>
+          <button onclick="requestConfirmDelete('reset-all-app', () => resetEntireAppToClean())" class="px-4 py-2.5 rounded-2xl bg-coral-blush/80 dark:bg-coral/20 text-coral dark:text-coral-warm border border-coral/30 text-xs font-bold flex items-center gap-1.5 hover:bg-coral hover:text-white transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Zerar Tudo</span>
+          </button>
         </div>
       </div>
 
@@ -1073,7 +1077,7 @@
        APPLICATION LOGIC
   ========================================================== -->
   <script>
-    const STORAGE_KEY = 'nimykss_active_ecosystem_v1';
+    const STORAGE_KEY = 'nimykss_active_ecosystem_v2';
     const DAY_MS = 86400000;
 
     function isoDaysFromNow(days) {
@@ -1195,6 +1199,20 @@
       } catch (e) {
         showToast('Erro ao salvar no navegador.', 'error');
       }
+    }
+
+    function resetEntireAppToClean() {
+      localStorage.removeItem('nimykss_active_ecosystem_v1');
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      applyTheme();
+      populateSubjectSelects();
+      renderDashboard();
+      renderLevelingTrack();
+      renderExerciseBank();
+      lucide.createIcons();
+      showToast('Aplicativo 100% zerado e pronto para o seu quadrimestre!', 'success');
     }
 
     function applyTheme() {
