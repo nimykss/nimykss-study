@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- KaTeX for Mathematical Formula Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -646,22 +650,20 @@
                 <input id="blocker-trigger-rule" type="text" placeholder="Ex.: Multiplicar pelo conjugado antes de substituir x->3" class="w-full px-3 py-2 rounded-xl bg-creamCard dark:bg-midnightElevated border border-borderWarm dark:border-borderNight text-xs focus:outline-none focus:border-periwinkle" />
               </div>
 
-              <div class="p-3 rounded-2xl bg-creamCard dark:bg-midnightElevated border border-borderWarm dark:border-borderNight space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-periwinkle dark:text-periwinkle-light">Prompt pronto p/ NotebookLM</span>
-                  <button onclick="copyGeneratedUnlockPrompt()" class="text-[11px] font-bold underline text-periwinkle">Copiar</button>
-                </div>
-                <p id="generated-unlock-prompt" class="text-[11px] font-mono text-[#68637A] dark:text-[#9E99B8] leading-relaxed select-all"></p>
-              </div>
+              <span id="generated-unlock-prompt" class="hidden"></span>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button onclick="copyUnlockAndOpenNotebookLM()" class="py-2.5 px-3 rounded-2xl bg-periwinkle text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-periwinkle-dark transition">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="copyGeneratedUnlockPrompt()" class="py-2.5 px-3 rounded-2xl bg-creamCard dark:bg-midnightElevated border border-borderWarm dark:border-borderNight text-periwinkle dark:text-periwinkle-light text-xs font-bold flex items-center justify-center gap-1.5 hover:border-periwinkle transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copiar Prompt</span>
+                </button>
+                <button type="button" onclick="copyUnlockAndOpenNotebookLM()" class="py-2.5 px-3 rounded-2xl bg-periwinkle text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-periwinkle-dark transition">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                   <span>Copiar & Abrir LM</span>
                 </button>
                 <a id="drawer-obsidian-link" href="obsidian://open" class="py-2.5 px-3 rounded-2xl bg-creamCard dark:bg-midnightElevated border border-borderWarm dark:border-borderNight text-xs font-bold flex items-center justify-center gap-1.5 hover:border-periwinkle transition">
                   <i data-lucide="book-open" class="w-3.5 h-3.5 text-orchid"></i>
-                  <span>Guia no Obsidian</span>
+                  <span>Obsidian</span>
                 </a>
               </div>
 
@@ -1536,13 +1538,13 @@
 
         return {
           sub,
-          prompt: `Atue como professor universitário de ${sub ? sub.name : 'Exatas'}. Crie um simulado inédito chamado "${simTitle}" (foco: ${examTarget}) baseado nos materiais deste caderno, com ${qCount} questões discursivas progressivas somando ${scaleLabel}. ${scopeInstruction} NÃO forneça as respostas agora. Formate cada questão EXATAMENTE em uma linha no padrão: Número | Tópico | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Enunciado completo | peso: X.X`
+          prompt: `Atue como professor universitário de ${sub ? sub.name : 'Exatas'}. Crie um simulado inédito chamado "${simTitle}" (foco: ${examTarget}) baseado nos materiais deste caderno, com ${qCount} questões discursivas progressivas somando ${scaleLabel}. ${scopeInstruction} NÃO forneça as respostas agora. Use notação LaTeX simples entre cifrões ($...$) para equações e formate cada questão EXATAMENTE em uma linha no padrão: Número | Tópico | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Enunciado completo | peso: X.X`
         };
       } else {
         const listName = document.getElementById('session-list-name').value || 'Lista de Exercícios';
         return {
           sub,
-          prompt: `Extraia todas as questões da "${listName}" (${sub ? sub.name : ''}) que anexei neste caderno e devolva APENAS uma linha por questão neste formato exato: Número | Tópico da Matéria | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Resumo curto do enunciado. Sem introduções ou comentários.`
+          prompt: `Extraia todas as questões da "${listName}" (${sub ? sub.name : ''}) que anexei neste caderno e devolva APENAS uma linha por questão neste formato exato (usando $...$ para fórmulas matemáticas): Número | Tópico da Matéria | Tag de Matemática Básica (fracoes, fatoracao, potenciacao, equacoes, funcoes ou trigonometria) | Resumo curto do enunciado. Sem introduções ou comentários.`
         };
       }
     }
@@ -1822,7 +1824,7 @@
       document.getElementById('current-q-counter-inline').textContent = `Questão ${idx + 1} de ${activeSession.items.length}`;
       document.getElementById('current-q-badge').textContent = item.ref;
       document.getElementById('current-q-topic').textContent = item.topic;
-      document.getElementById('current-q-statement').textContent = item.statement;
+      renderMathText(document.getElementById('current-q-statement'), item.statement);
 
       const weightBox = document.getElementById('current-q-weight-box');
       const stdBtns = document.getElementById('standard-action-buttons');
@@ -2047,14 +2049,31 @@
 
     function renderMathTagPills() {
       const container = document.getElementById('math-tag-pills');
-      container.innerHTML = appState.trackSteps.map(step => {
+      const shortLabels = {
+        fracoes: '01. Frações & MMC',
+        fatoracao: '02. Produtos Notáveis & Fatoração',
+        potenciacao: '03. Potenciação & Radiciação',
+        equacoes: '04. Equações & Inequações',
+        funcoes: '05. Funções & Logaritmos',
+        trigonometria: '06. Trigonometria'
+      };
+      const stepPills = appState.trackSteps.map(step => {
         const active = step.tagKey === selectedMathTag;
+        const label = shortLabels[step.tagKey] || `0${step.stepNumber}. ${step.title}`;
         return `
           <button type="button" onclick="selectMathTag('${step.tagKey}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${active ? 'bg-coral text-white' : 'bg-creamCard dark:bg-midnightElevated text-[#68637A] dark:text-[#9E99B8] border border-borderWarm dark:border-borderNight'}">
-            0${step.stepNumber}. ${escapeHtml(step.title.split('&')[0].trim())}
+            ${escapeHtml(label)}
           </button>
         `;
       }).join('');
+
+      const isOther = selectedMathTag === 'outro';
+      const otherPill = `
+        <button type="button" onclick="selectMathTag('outro')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${isOther ? 'bg-coral text-white' : 'bg-creamCard dark:bg-midnightElevated text-[#68637A] dark:text-[#9E99B8] border border-borderWarm dark:border-borderNight'}">
+          Outro (Sinal / Leitura / Aritmética)
+        </button>
+      `;
+      container.innerHTML = stepPills + otherPill;
     }
 
     function selectMathTag(tagKey) {
@@ -2070,7 +2089,10 @@
       const promptEl = document.getElementById('generated-unlock-prompt');
 
       if (currentBlockerType === 'math_base' || currentBlockerType === 'sim_partial') {
-        promptEl.textContent = `Estou resolvendo "${item.statement}" (${sub ? sub.name : 'Matéria'}, tópico: ${item.topic}) no tablet e travei na manipulação de ${step ? step.title : selectedMathTag}. NÃO me dê a resposta final da questão; explique apenas o passo algébrico de matemática básica que destrava essa passagem.`;
+        const areaDesc = selectedMathTag === 'outro'
+          ? 'um detalhe de cálculo/manipulação algébrica'
+          : (step ? step.title : selectedMathTag);
+        promptEl.textContent = `Estou resolvendo "${item.statement}" (${sub ? sub.name : 'Matéria'}, tópico: ${item.topic}) no tablet e travei na manipulação de ${areaDesc}. NÃO me dê a resposta final da questão; explique apenas o passo algébrico que destrava essa passagem.`;
       } else {
         promptEl.textContent = `Estou estudando ${sub ? sub.name : 'Matéria'} (tópico: ${item.topic}) e travei no raciocínio conceitual de "${item.statement}". Me dê uma dica estruturada do teorema ou estratégia inicial sem resolver a conta por mim.`;
       }
@@ -2577,7 +2599,7 @@
                 ${srPill}
               </div>
               <p class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 break-words">${escapeHtml(ex.topic)}</p>
-              ${ex.note ? `<p class="text-[11px] text-[#68637A] dark:text-[#9E99B8] break-words">${escapeHtml(ex.note)}</p>` : ''}
+              ${ex.note ? `<p class="text-[11px] text-[#68637A] dark:text-[#9E99B8] break-words math-renderable">${formatLatexForDisplay(ex.note)}</p>` : ''}
             </div>
             <div class="flex items-center gap-2 shrink-0">
               ${badge}
@@ -2588,6 +2610,7 @@
           </div>
         `;
       }).join('');
+      applyMathTypesetting(listEl);
       lucide.createIcons();
     }
 
@@ -2801,6 +2824,43 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function formatLatexForDisplay(rawText) {
+      let text = escapeHtml(rawText || '');
+      // Normalize double backslashes from NotebookLM copy-paste (e.g. \\sqrt -> \sqrt)
+      text = text.replace(/\\\\([a-zA-Z]+)/g, '\\$1');
+      text = text.replace(/\\\\([\(\)\[\]\{\}])/g, '\\$1');
+      text = text.replace(/\\_/g, '_');
+
+      // If text has raw LaTeX commands or carets outside $...$, wrap math segments cleanly
+      if (!text.includes('$') && !text.includes('\\(')) {
+        text = text.replace(/((?:\\[a-zA-Z]+(?:\{[^}]*\})*|[a-zA-Z0-9\)\]]+\s*[\^_]\s*(?:\{[^}]+\}|[a-zA-Z0-9\-+]+))(?:\s*[=+\-*/<>≤≥]\s*(?:\\[a-zA-Z]+(?:\{[^}]*\})*|[a-zA-Z0-9\(\)\[\]\{\}\^_.,]+))*)/g, '$$$1$$');
+      }
+      return text;
+    }
+
+    function applyMathTypesetting(containerEl) {
+      if (!containerEl || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(containerEl, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        // Keep fallback text if malformed LaTeX
+      }
+    }
+
+    function renderMathText(element, rawText) {
+      if (!element) return;
+      element.innerHTML = formatLatexForDisplay(rawText);
+      applyMathTypesetting(element);
     }
 
     window.onload = function() {
