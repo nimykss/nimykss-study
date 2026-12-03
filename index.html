@@ -22,19 +22,68 @@
           },
           colors: {
             pastel: {
-              pink: '#f472b6',
-              pinkSoft: '#fce7f3',
-              green: '#34d399',
-              greenSoft: '#d1fae5',
-              red: '#fb7185',
-              redSoft: '#ffe4e6',
-              purple: '#a78bfa',
-              purpleSoft: '#ede9fe',
-              cream: '#faf6f8',
-              lightSub: '#f6eff4',
-              darkBg: '#14101c',
-              darkCard: '#1d1729',
-              darkElevated: '#261f36',
+              pink: '#df9cb2',
+              pinkSoft: '#fae8ee',
+              green: '#90c2a7',
+              greenSoft: '#e4f2eb',
+              red: '#df929a',
+              redSoft: '#fae8ea',
+              purple: '#b5a3d8',
+              purpleSoft: '#eee9f7',
+              cream: '#faf6f3',
+              lightSub: '#f3ece7',
+              darkBg: '#1b181f',
+              darkCard: '#242029',
+              darkElevated: '#2e2935',
+            },
+            pink: {
+              50: '#fdf6f8',
+              100: '#fae8ee',
+              200: '#f2ceda',
+              300: '#e8b3c4',
+              400: '#df9cb2',
+              500: '#d4839d',
+              600: '#b6657f',
+              700: '#944c63',
+              800: '#753b4e',
+              900: '#5a2d3c',
+              950: '#3d1c27',
+            },
+            emerald: {
+              50: '#f4faf7',
+              100: '#e4f2eb',
+              200: '#cde5d8',
+              300: '#add4bf',
+              400: '#90c2a7',
+              500: '#73ad8e',
+              600: '#558c6f',
+              700: '#3f6d55',
+              800: '#315643',
+              900: '#264435',
+            },
+            rose: {
+              50: '#fdf6f6',
+              100: '#fae8ea',
+              200: '#f2cdd1',
+              300: '#eab0b6',
+              400: '#df929a',
+              500: '#cf7680',
+              600: '#ae5862',
+              700: '#8d434c',
+              800: '#70353c',
+              900: '#582a30',
+            },
+            purple: {
+              50: '#f8f6fc',
+              100: '#eee9f7',
+              200: '#dfd7ef',
+              300: '#c9bce4',
+              400: '#b5a3d8',
+              500: '#9d89c6',
+              600: '#7e6aa8',
+              700: '#63518a',
+              800: '#4e406e',
+              900: '#3e3357',
             }
           }
         }
@@ -68,11 +117,11 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(244, 114, 182, 0.28);
+      background: rgba(223, 156, 178, 0.30);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(167, 139, 250, 0.48);
+      background: rgba(181, 163, 216, 0.45);
     }
     input[type="date"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
@@ -101,11 +150,11 @@
       </div>
       <div class="min-w-0">
         <div class="font-extrabold text-base tracking-tight leading-tight">Nimykss</div>
-        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.4</span></div>
+        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.7</span></div>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-200 hover:border-pink-400 transition">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-200 hover:border-pink-400 transition">
         <span id="mobileThemeLabel">Modo Claro</span>
       </button>
     </div>
@@ -116,12 +165,12 @@
     <div class="space-y-6">
       <!-- Brand -->
       <div class="flex items-center gap-3 px-1">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-400 via-fuchsia-400 to-purple-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-pink-500/20 shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
           N
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-lg tracking-tight leading-none">Nimykss</div>
-          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.4</span></div>
+          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.7</span></div>
         </div>
       </div>
 
@@ -164,7 +213,7 @@
           <span id="sidebarWeeklyText" class="font-mono text-pink-600 dark:text-pink-300">0/25</span>
         </div>
         <div class="w-full h-2 rounded-full bg-pink-200/60 dark:bg-neutral-800 overflow-hidden">
-          <div id="sidebarWeeklyBar" class="h-full rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+          <div id="sidebarWeeklyBar" class="h-full rounded-full bg-gradient-to-r from-pink-400 to-purple-400 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
@@ -213,7 +262,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & DEFAULT CLEAN SCHEMA
     // =========================================================================
-    const APP_VERSION = 'v2.9.4';
+    const APP_VERSION = 'v2.9.7';
     const STORAGE_KEY = 'nimykss_study_lab_db';
     const LEGACY_KEYS = ['nimykss_active_ecosystem_v2', 'nimykss_active_ecosystem_v1'];
 
@@ -300,7 +349,7 @@
 
     function createEmptyState() {
       return {
-        schemaVersion: 2.94,
+        schemaVersion: 2.97,
         theme: 'dark',
         activeTab: 'dashboard',
         selectedSubjectId: null,
@@ -346,7 +395,7 @@
         const merged = {
           ...base,
           ...parsed,
-          schemaVersion: 2.94,
+          schemaVersion: 2.97,
           subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
           exams: Array.isArray(parsed.exams) ? parsed.exams : [],
           exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [],
@@ -374,6 +423,25 @@
             merged.currentSessionId = parsed.activeSession.id;
           }
         }
+
+        // Repair any previously stored active session items where "| x - 3 | ... Passo 2:" leaked into statement
+        merged.activeSessions.forEach(sess => {
+          if (Array.isArray(sess.items)) {
+            sess.items.forEach(it => {
+              if (it && typeof it.statement === 'string' && typeof it.solution === 'string') {
+                const brokenTailMatch = it.statement.match(/(\s*\|\s*[^$]*?\\\)\s*,\s*logo\b.*|\s+Passo\s+1\s*:.*)$/s);
+                if (brokenTailMatch && it.solution.endsWith('\\(')) {
+                  const leakedPart = brokenTailMatch[1].trim();
+                  it.statement = it.statement.slice(0, brokenTailMatch.index).trim();
+                  it.solution = normalizeLatexText(`${it.solution}${leakedPart}`);
+                } else {
+                  it.statement = normalizeLatexText(it.statement);
+                  it.solution = normalizeLatexText(it.solution);
+                }
+              }
+            });
+          }
+        });
 
         if (merged.activeSessions.length > 0 && !merged.activeSessions.some(s => s.id === merged.currentSessionId)) {
           merged.currentSessionId = merged.activeSessions[0].id;
@@ -408,7 +476,7 @@
       rawPaste: '',
       autoSplitSubitems: true,
       quickCount: 5,
-      quickTopic: 'Geral',
+      quickTopic: '',
       showSolution: false,
       pendingOutcome: null,
       selectedStepId: 1,
@@ -479,9 +547,11 @@
       // Fix double-escaped backslashes from JSON/NotebookLM exports
       txt = txt.replace(/\\\\([a-zA-Z]+)/g, '\\$1');
       txt = txt.replace(/\\\\([{}\[\]()|])/g, '\\$1');
-      // Normalize \( ... \) to $ ... $ for consistent KaTeX parsing
-      txt = txt.replace(/\\\((.+?)\\\)/gs, (_, inner) => `$${inner}$`);
-      txt = txt.replace(/\\\[(.+?)\\\]/gs, (_, inner) => `$$${inner}$$`);
+      // Normalize \( ... \) and \[ ... \] to $ ... $ and $$ ... $$ (trimming inner edge spaces for KaTeX)
+      txt = txt.replace(/\\\((.+?)\\\)/gs, (_, inner) => `$${inner.trim()}$`);
+      txt = txt.replace(/\\\[(.+?)\\\]/gs, (_, inner) => `$$${inner.trim()}$$`);
+      // Support common Portuguese LaTeX trig commands in KaTeX
+      txt = txt.replace(/\\(sen|tg|cotg|cossec|arcsen|arccos|arctg)(?![a-zA-Z])/g, '\\operatorname{$1}');
       return txt;
     }
 
@@ -690,15 +760,25 @@
 
       for (let idx = 0; idx < rawRecords.length; idx++) {
         let rec = rawRecords[idx].replace(/^\|+\s*/, '').replace(/\s*\|+$/, '').trim();
-        const parts = splitPipesOutsideMath(rec);
+
+        // Separate the Gabarito/Resolução section FIRST so any pipes (like |x - 3|) inside the solution never leak into the statement
+        let beforeGab = rec;
+        let solution = '';
+        const gabSplitRegex = /(?:\|\s*)?\*{0,2}(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)(?:\s+(?:comentad[ao]|passo\s+a\s+passo|detalhad[ao]))?\s*[:\-–—]\*{0,2}\s*/i;
+        const gabHeaderMatch = gabSplitRegex.exec(rec);
+        if (gabHeaderMatch) {
+          beforeGab = rec.slice(0, gabHeaderMatch.index).replace(/\|\s*$/, '').trim();
+          solution = rec.slice(gabHeaderMatch.index + gabHeaderMatch[0].length).replace(/\s*\|+$/, '').trim();
+        }
+
+        const parts = splitPipesOutsideMath(beforeGab);
 
         let qCode = `Q${idx + 1}`;
         let topic = 'Geral';
         let stepId = 1;
-        let statement = rec;
+        let statement = beforeGab;
         let weight = 1;
         let hasExplicitWeight = false;
-        let solution = '';
 
         if (parts.length >= 3) {
           const rawId = parts[0].replace(/^quest[aã]o\s*/i, '').trim();
@@ -710,33 +790,18 @@
 
           const remaining = parts.slice(3);
           const stmtChunks = [];
-          const solChunks = [];
-          let inSolutionSection = false;
 
           for (const col of remaining) {
             const cleanCol = col.replace(/^\*+|\*+$/g, '').trim();
-            if (inSolutionSection) {
-              if (cleanCol) solChunks.push(cleanCol);
-              continue;
-            }
             const pesoMatch = cleanCol.match(/^peso\s*:\s*([\d.,]+)/i);
-            const gabMatch = cleanCol.match(/^(?:gabarito|resolu[cç][aã]o|solu[cç][aã]o|resposta)\s*:?\s*(.+)/is);
             if (pesoMatch) {
               const parsedW = parseFloat(pesoMatch[1].replace(',', '.'));
               if (!isNaN(parsedW) && parsedW > 0) {
                 weight = parsedW;
                 hasExplicitWeight = true;
               }
-            } else if (gabMatch) {
-              inSolutionSection = true;
-              solChunks.push(gabMatch[1].replace(/^\*+/, '').trim());
             } else {
-              const inlineGab = col.split(/\*{0,2}(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)\s*:\*{0,2}\s*/i);
-              let mainCol = inlineGab[0].trim();
-              if (inlineGab.length > 1) {
-                inSolutionSection = true;
-                solChunks.push(inlineGab.slice(1).join(' ').trim());
-              }
+              let mainCol = col.trim();
               const inlinePeso = mainCol.match(/\bpeso\s*:\s*([\d.,]+)\b/i);
               if (inlinePeso) {
                 const parsedW = parseFloat(inlinePeso[1].replace(',', '.'));
@@ -751,7 +816,6 @@
           }
 
           statement = stmtChunks.join(' ').trim() || parts[3] || '';
-          solution = solChunks.join(' ').trim();
         }
 
         const alreadySubitem = /q\d+[a-z]$/i.test(qCode);
@@ -1076,28 +1140,87 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       render();
     }
 
-    function startQuickQueueSession() {
-      const count = Math.min(30, Math.max(1, parseInt(sessionUI.quickCount, 10) || 5));
-      const sub = state.subjects.find(s => s.id === sessionUI.subjectId);
-      const subjectName = sub ? sub.name : (sessionUI.customSubjectName.trim() || 'Matéria Geral');
-      const subjectId = sub ? sub.id : null;
-      const title = sessionUI.title.trim() || `Lista Rápida (${count} q.)`;
-      const equalW = Number((10 / count).toFixed(2));
+    function getFilteredDatabasePool() {
+      const dummyRegex = /^Resolva a Questão \d+ \(.+\) no seu tablet e classifique o resultado abaixo\.$/;
+      const realExercises = state.exercises.filter(ex => ex && ex.statement && !dummyRegex.test(ex.statement.trim()));
 
-      const items = Array.from({ length: count }, (_, idx) => ({
+      // Deduplicate by normalized statement (keep most recent entry)
+      const seenStatements = new Set();
+      const uniquePool = [];
+      for (const ex of realExercises) {
+        const normStmt = normalizeCompareStr(ex.statement);
+        if (normStmt && !seenStatements.has(normStmt)) {
+          seenStatements.add(normStmt);
+          uniquePool.push(ex);
+        }
+      }
+
+      const sub = state.subjects.find(s => s.id === sessionUI.subjectId);
+      const targetSubName = sub ? sub.name : sessionUI.customSubjectName.trim();
+      const normSub = normalizeCompareStr(targetSubName);
+
+      const rawTopic = sessionUI.quickTopic.trim();
+      const normTopic = normalizeCompareStr(rawTopic);
+      const filterByTopic = normTopic && normTopic !== 'geral';
+
+      return uniquePool.filter(ex => {
+        if (sub) {
+          const matchesSub = ex.subjectId === sub.id || normalizeCompareStr(ex.subjectName) === normSub;
+          if (!matchesSub) return false;
+        } else if (normSub) {
+          if (!normalizeCompareStr(ex.subjectName).includes(normSub)) return false;
+        }
+
+        if (filterByTopic) {
+          const exTopic = normalizeCompareStr(ex.topic);
+          if (!exTopic.includes(normTopic) && !normTopic.includes(exTopic)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function startQuickQueueSession() {
+      const pool = getFilteredDatabasePool();
+      if (pool.length === 0) {
+        showToast('Nenhuma questão encontrada na sua base de dados para este filtro. Conclua uma lista/simulado antes ou limpe o assunto!', 'error');
+        return;
+      }
+
+      const requestedCount = Math.min(30, Math.max(1, parseInt(sessionUI.quickCount, 10) || 5));
+      // Fisher-Yates shuffle
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      const picked = shuffled.slice(0, Math.min(requestedCount, shuffled.length));
+      const equalW = Number((10 / picked.length).toFixed(2));
+
+      const sub = state.subjects.find(s => s.id === sessionUI.subjectId);
+      const uniquePickedSubjects = Array.from(new Set(picked.map(p => p.subjectName).filter(Boolean)));
+      const subjectName = sub
+        ? sub.name
+        : (sessionUI.customSubjectName.trim() || (uniquePickedSubjects.length === 1 ? uniquePickedSubjects[0] : 'Base de Dados'));
+      const subjectId = sub ? sub.id : (uniquePickedSubjects.length === 1 ? (picked[0].subjectId || null) : null);
+      const title = sessionUI.title.trim() || `Lista Aleatória (${picked.length} q.)`;
+
+      const items = picked.map((ex, idx) => ({
         id: uid('q'),
-        code: `Q${idx + 1}`,
-        topic: sessionUI.quickTopic.trim() || 'Geral',
-        stepId: 1,
-        statement: `Resolva a Questão ${idx + 1} (${sessionUI.quickTopic.trim() || 'Lista'}) no seu tablet e classifique o resultado abaixo.`,
+        sourceExerciseId: ex.id,
+        isRandomFromBank: true,
+        code: ex.code || `Q${idx + 1}`,
+        topic: ex.topic || 'Geral',
+        stepId: ex.stepId || 1,
+        statement: ex.statement,
         weight: equalW,
         hasExplicitWeight: false,
-        solution: '',
+        solution: ex.solution || '',
         status: null,
         scoreFactor: 0,
         bottleneckStepId: null,
         otherReason: '',
-        triggerNote: ''
+        triggerNote: ex.triggerNote || ''
       }));
 
       const newSession = {
@@ -1116,7 +1239,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       sessionUI.showSolution = false;
       sessionUI.pendingOutcome = null;
       saveState();
-      showToast(`Fila rápida com ${count} questões criada!`);
+      showToast(`Lista aleatória gerada com ${picked.length} ${picked.length === 1 ? 'questão' : 'questões'} da sua base!`);
       render();
     }
 
@@ -1323,6 +1446,21 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       sess.items.forEach(item => {
         const finalStatus = item.status || 'correct';
         const needsReview = finalStatus !== 'correct';
+
+        if (item.isRandomFromBank && item.sourceExerciseId) {
+          const existing = state.exercises.find(e => e.id === item.sourceExerciseId);
+          if (existing) {
+            existing.status = finalStatus;
+            existing.stepId = typeof item.bottleneckStepId === 'number' ? item.bottleneckStepId : existing.stepId;
+            if (item.triggerNote) existing.triggerNote = item.triggerNote;
+            existing.date = today;
+            existing.nextReviewDate = needsReview ? addDaysISO(today, 2) : null;
+            existing.reviewStage = needsReview ? 'D+2' : null;
+            existing.reviewedCompleted = !needsReview;
+            return;
+          }
+        }
+
         state.exercises.unshift({
           id: uid('ex'),
           sessionId: sess.id,
@@ -1629,8 +1767,8 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-40 overflow-visible">
             <defs>
               <linearGradient id="pastelAutonomyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f472b6" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.02" />
+                <stop offset="0%" stop-color="#df9cb2" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#b5a3d8" stop-opacity="0.02" />
               </linearGradient>
             </defs>
             <!-- Horizontal guide lines -->
@@ -1639,7 +1777,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               const isTarget = val === 75;
               return `
                 <line x1="${padL}" y1="${gy}" x2="${svgW - padR}" y2="${gy}"
-                  stroke="${isTarget ? '#34d399' : '#a78bfa'}"
+                  stroke="${isTarget ? '#90c2a7' : '#b5a3d8'}"
                   stroke-opacity="${isTarget ? '0.45' : '0.18'}"
                   stroke-dasharray="${isTarget ? '4 4' : '2 3'}"
                   stroke-width="1" />
@@ -1648,12 +1786,12 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             }).join('')}
 
             ${areaPts ? `<polygon points="${areaPts}" fill="url(#pastelAutonomyGrad)" />` : ''}
-            ${coords.length > 1 ? `<polyline fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ''}
+            ${coords.length > 1 ? `<polyline fill="none" stroke="#df9cb2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ''}
 
             ${coords.map(c => `
               <g>
-                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.5" />
-                <text x="${c.x.toFixed(1)}" y="${c.y - 9}" text-anchor="middle" fill="#f472b6" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${c.value}%</text>
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#d4839d" stroke="#ffffff" stroke-width="1.5" />
+                <text x="${c.x.toFixed(1)}" y="${c.y - 9}" text-anchor="middle" fill="#e8b3c4" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${c.value}%</text>
                 <text x="${c.x.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#a1a1aa" font-size="9" font-family="JetBrains Mono, monospace">${c.label}</text>
               </g>
             `).join('')}
@@ -1671,7 +1809,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       }
 
       return `
-        <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5">
+        <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-extrabold">Gráfico de Autonomia & Diagnóstico de Erros</h2>
@@ -1807,7 +1945,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       return `
         <div class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="switchTab('dashboard', null)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/20 hover:border-pink-400 transition">
+            <button onclick="switchTab('dashboard', null)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/20 hover:border-pink-400 transition">
               ← Voltar para Visão Geral
             </button>
             <button onclick="deleteSubject('${subject.id}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20 hover:bg-rose-500/20 transition">
@@ -1816,7 +1954,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Header Card -->
-          <div class="p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 shadow-sm space-y-4">
+          <div class="p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 shadow-sm space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="min-w-0">
                 <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 mb-2">
@@ -1859,7 +1997,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           ${buildAutonomyChartCard(subject)}
 
           <!-- Provas da Matéria (Editáveis) -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="text-base font-extrabold">Cronograma de Provas (${escapeHTML(subject.name)})</h2>
               <form onsubmit="addExamToSubject(event, '${subject.id}')" class="flex flex-wrap items-center gap-2">
@@ -1883,7 +2021,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-pink-500/15 text-pink-600 dark:text-pink-300">${badge}</span>
                       </div>
                       <div class="flex items-center gap-2">
-                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
+                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
                         <button onclick="deleteExam('${ex.id}')" title="Excluir prova" class="p-2 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/15 transition">
                           ${pendingDeleteKey === `del_exam_${ex.id}` ? 'Confirmar' : '✕'}
                         </button>
@@ -1896,7 +2034,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Simulados (Em Andamento e Concluídos) -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Simulados & Sessões Atreladas</h2>
 
             ${subActiveSessions.length > 0 ? `
@@ -1955,7 +2093,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Listas de Exercícios da Matéria -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Listas & Sessões Concluídas (${listEntries.length})</h2>
             ${listEntries.length === 0 ? `
               <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhuma lista finalizada ainda nesta disciplina.</p>
@@ -1972,7 +2110,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         <div class="font-bold text-sm break-words">${escapeHTML(lTitle)}</div>
                         <div class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">${ok}/${items.length} sem trava (${pct}% autonomia)</div>
                       </div>
-                      <button onclick="deleteExerciseGroup('${encodeURIComponent(lTitle)}', '${encodeURIComponent(subNameSafe)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 transition">
+                      <button onclick="deleteExerciseGroup('${encodeURIComponent(lTitle).replace(/'/g, "%27")}', '${encodeURIComponent(subNameSafe).replace(/'/g, "%27")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 transition">
                         ${pendingDeleteKey === delKey ? 'Clique p/ confirmar' : 'Excluir Lista'}
                       </button>
                     </div>
@@ -2018,22 +2156,22 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
           <!-- KPI Row -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+            <div class="p-4 sm:p-5 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Autonomia Global</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-500 mt-1">${globalAutonomy}%</div>
               <div class="text-[11px] text-neutral-400 mt-1">${autonomousEx} de ${totalEx} sem trava</div>
             </div>
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+            <div class="p-4 sm:p-5 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Sessões Ativas</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-pink-500 mt-1">${state.activeSessions.length}</div>
               <div class="text-[11px] text-neutral-400 mt-1">Simulados e listas abertas</div>
             </div>
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+            <div class="p-4 sm:p-5 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Simulados Feitos</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-purple-500 mt-1">${state.simulados.length}</div>
               <div class="text-[11px] text-neutral-400 mt-1">Boletins salvos</div>
             </div>
-            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
+            <div class="p-4 sm:p-5 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20">
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Revisões D+2/D+7</div>
               <div class="text-2xl sm:text-3xl font-extrabold font-mono text-rose-500 mt-1">${dueReviews}</div>
               <div class="text-[11px] text-neutral-400 mt-1">Pendentes para hoje</div>
@@ -2045,7 +2183,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
           <!-- Minhas Disciplinas + Cadastro Rápido -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="text-base font-extrabold">Minhas Disciplinas (${state.subjects.length})</h2>
                 <span class="text-xs text-neutral-400">Clique na matéria para ver detalhes</span>
@@ -2082,9 +2220,9 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         </div>
                         <div class="space-y-2">
                           <div class="w-full h-1.5 rounded-full bg-pink-200/60 dark:bg-neutral-800 overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-purple-500" style="width: ${pct}%"></div>
+                            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-purple-400" style="width: ${pct}%"></div>
                           </div>
-                          <button onclick="switchTab('dashboard', '${sub.id}')" class="w-full py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 hover:border-pink-400 transition">
+                          <button onclick="switchTab('dashboard', '${sub.id}')" class="w-full py-2 rounded-xl text-xs font-bold bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 hover:border-pink-400 transition">
                             Ver Detalhes, Listas & Simulados →
                           </button>
                         </div>
@@ -2096,7 +2234,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
 
             <!-- Add Subject Form -->
-            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">+ Adicionar Disciplina</h2>
               <form onsubmit="addSubject(event)" class="space-y-3">
                 <div>
@@ -2131,7 +2269,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Planejador Reverso de Provas -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-extrabold">Planejador Reverso de Provas (Datas Editáveis)</h2>
               <span class="text-xs text-neutral-400">Altere a data direto no calendário para recalcular</span>
@@ -2157,7 +2295,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         </span>
                       </div>
                       <div class="flex items-center justify-between gap-2 pt-1">
-                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/20" />
+                        <input type="date" value="${ex.date}" onchange="updateExamDate('${ex.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-mono bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/20" />
                         <button onclick="deleteExam('${ex.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/15 transition">
                           ${pendingDeleteKey === `del_exam_${ex.id}` ? 'Confirmar' : 'Excluir'}
                         </button>
@@ -2206,7 +2344,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
           <!-- Multi-Session Switcher Bar -->
           ${state.activeSessions.length > 0 ? `
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 flex flex-wrap items-center gap-2">
+            <div class="p-3.5 rounded-2xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 flex flex-wrap items-center gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-neutral-400 mr-1">Em Andamento (${state.activeSessions.length}):</span>
               ${state.activeSessions.map(s => {
                 const isSelected = activeSession && s.id === activeSession.id;
@@ -2229,14 +2367,14 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           ${activeSession ? renderActiveSessionPlayer(activeSession) : ''}
 
           <!-- New Session / Simulado Builder Card -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-5">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-lg font-extrabold">${activeSession ? '+ Abrir Outra Lista ou Simulado Paralelo' : 'Iniciar Nova Lista ou Simulado'}</h2>
                 <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Você pode manter vários simulados e listas abertos ao mesmo tempo para matérias diferentes.</p>
               </div>
               <div class="inline-flex p-1 rounded-2xl bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/60 dark:border-purple-500/20">
-                <button onclick="sessionUI.mode='lista'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'lista' ? 'bg-white dark:bg-pastel-darkCard text-purple-600 dark:text-purple-300 shadow-sm' : 'text-neutral-500'}">
+                <button onclick="sessionUI.mode='lista'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'lista' ? 'bg-[#fffdfc] dark:bg-pastel-darkCard text-purple-600 dark:text-purple-300 shadow-sm' : 'text-neutral-500'}">
                   Lista Guiada
                 </button>
                 <button onclick="sessionUI.mode='simulado'; render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${sessionUI.mode === 'simulado' ? 'bg-pink-500 text-white shadow-sm' : 'text-neutral-500'}">
@@ -2274,7 +2412,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   <div class="text-xs text-neutral-500 dark:text-neutral-400">Copie o prompt, cole no seu caderno do NotebookLM e traga a resposta para cá.</div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Cole no NotebookLM.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-pastel-darkCard border border-pink-300 dark:border-purple-500/30 text-pink-700 dark:text-pink-200 hover:border-pink-500 transition">
+                  <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Cole no NotebookLM.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-300 dark:border-purple-500/30 text-pink-700 dark:text-pink-200 hover:border-pink-500 transition">
                     Só Copiar Prompt
                   </button>
                   <button onclick="copyToClipboard(buildListExtractorPrompt('${escapeHTML(currentSubName).replace(/'/g, "\\'")}', '${sessionUI.mode}'), 'Prompt copiado! Abrindo NotebookLM...'); window.open('https://notebooklm.google.com/', '_blank')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-95 transition">
@@ -2287,7 +2425,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                 rows="4"
                 oninput="sessionUI.rawPaste=this.value; render()"
                 placeholder="Cole aqui a saída do NotebookLM (os itens (a), (b), (c) são separados automaticamente e o gabarito fica oculto até você resolver)..."
-                class="w-full p-3.5 rounded-2xl text-xs font-mono bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 focus:outline-none focus:border-pink-500"
+                class="w-full p-3.5 rounded-2xl text-xs font-mono bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 focus:outline-none focus:border-pink-500"
               >${escapeHTML(sessionUI.rawPaste)}</textarea>
 
               <div class="flex flex-wrap items-center justify-between gap-3">
@@ -2308,14 +2446,16 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               </div>
             </div>
 
-            <!-- Quick Numbered Queue Alternative -->
+            <!-- Random List from Saved Question Bank -->
             <div class="pt-2 border-t border-pink-200/50 dark:border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs font-bold text-neutral-500 dark:text-neutral-400">Ou gere uma fila rápida sem colar texto:</div>
+              <div class="text-xs font-bold text-neutral-500 dark:text-neutral-400">
+                Ou gere uma lista aleatória da sua base <span id="bankPoolCount" class="font-mono text-pink-500">(${getFilteredDatabasePool().length} disponíveis)</span>:
+              </div>
               <div class="flex flex-wrap items-center gap-2">
                 <input type="number" min="1" max="30" value="${sessionUI.quickCount}" oninput="sessionUI.quickCount=this.value" class="w-16 px-2.5 py-1.5 rounded-xl text-xs font-mono bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
-                <input value="${escapeHTML(sessionUI.quickTopic)}" oninput="sessionUI.quickTopic=this.value" placeholder="Assunto (ex.: Limites)" class="w-40 px-3 py-1.5 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
+                <input value="${escapeHTML(sessionUI.quickTopic)}" oninput="sessionUI.quickTopic=this.value; const el=document.getElementById('bankPoolCount'); if(el) el.textContent='(' + getFilteredDatabasePool().length + ' disponíveis)';" placeholder="Assunto (opc.)" class="w-40 px-3 py-1.5 rounded-xl text-xs bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200 dark:border-purple-500/20" />
                 <button onclick="startQuickQueueSession()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-pink-500/15 text-pink-700 dark:text-pink-200 hover:bg-pink-500/25 transition">
-                  Gerar Fila Numerada
+                  Gerar Lista Aleatória
                 </button>
               </div>
             </div>
@@ -2335,7 +2475,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       return `
         <div class="space-y-4">
           <!-- Session Navigation Strip -->
-          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-3">
+          <div class="p-4 sm:p-5 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-bold text-sm break-words">
                 ${escapeHTML(sess.subjectName)} • ${escapeHTML(sess.title)}
@@ -2374,7 +2514,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           <!-- Two-Column Workspace: Question Card + Surgical Support -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <!-- Left 2 Columns: Question Statement, Gabarito & Grading -->
-            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5 min-w-0">
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 space-y-5 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-extrabold bg-gradient-to-r from-pink-500 to-purple-500 text-white">${escapeHTML(item.code)}</span>
@@ -2419,7 +2559,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                       ? escapeHTML(normalizeLatexText(item.solution))
                       : `<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
                           <span>Esta questão veio sem gabarito anexo.</span>
-                          <button onclick="copyToClipboard('Resolva passo a passo em LaTeX ($...$) esta questão:\\n${escapeHTML(item.statement).replace(/'/g, "\\'")}', 'Prompt de resolução copiado!')" class="px-3 py-1.5 rounded-xl font-bold bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 text-pink-600 dark:text-pink-300">
+                          <button onclick="copyToClipboard('Resolva passo a passo em LaTeX ($...$) esta questão:\\n${escapeHTML(item.statement).replace(/'/g, "\\'")}', 'Prompt de resolução copiado!')" class="px-3 py-1.5 rounded-xl font-bold bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25 text-pink-600 dark:text-pink-300">
                             Copiar Prompt de Resolução
                           </button>
                         </div>`
@@ -2497,7 +2637,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                           <button type="button" onclick="sessionUI.selectedStepId=${st.id}; render()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                             sessionUI.selectedStepId === st.id
                               ? 'bg-rose-500 text-white shadow-sm'
-                              : 'bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-300 hover:border-rose-400'
+                              : 'bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-300 hover:border-rose-400'
                           }">
                             ${escapeHTML(st.shortLabel)}
                           </button>
@@ -2505,7 +2645,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         <button type="button" onclick="sessionUI.selectedStepId='other'; render()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                           sessionUI.selectedStepId === 'other'
                             ? 'bg-rose-500 text-white shadow-sm'
-                            : 'bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-300 hover:border-rose-400'
+                            : 'bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 text-neutral-700 dark:text-neutral-300 hover:border-rose-400'
                         }">
                           Outro
                         </button>
@@ -2515,13 +2655,13 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                     ${sessionUI.selectedStepId === 'other' ? `
                       <div>
                         <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Especifique o motivo (não soma +3 ex. na trilha):</label>
-                        <input value="${escapeHTML(sessionUI.otherStepReason)}" oninput="sessionUI.otherStepReason=this.value" placeholder="Ex.: Erro de sinal na última linha, distração na leitura..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
+                        <input value="${escapeHTML(sessionUI.otherStepReason)}" oninput="sessionUI.otherStepReason=this.value" placeholder="Ex.: Erro de sinal na última linha, distração na leitura..." class="w-full px-3 py-2 rounded-xl text-xs bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
                       </div>
                     ` : ''}
 
                     <div>
                       <label class="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Gatilho de 1 Linha (Autoexplicação para não repetir):</label>
-                      <input value="${escapeHTML(sessionUI.triggerNote)}" oninput="sessionUI.triggerNote=this.value" placeholder="Ex.: Conferir condição de existência do logaritmando (> 0) antes de resolver" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
+                      <input value="${escapeHTML(sessionUI.triggerNote)}" oninput="sessionUI.triggerNote=this.value" placeholder="Ex.: Conferir condição de existência do logaritmando (> 0) antes de resolver" class="w-full px-3 py-2 rounded-xl text-xs bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200 dark:border-purple-500/25" />
                     </div>
 
                     <button onclick="confirmBottleneckClassification()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 transition">
@@ -2533,7 +2673,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
             </div>
 
             <!-- Right Column: Surgical Support + 1-Line Topic Tips -->
-            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 flex flex-col justify-between gap-5 min-w-0">
+            <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/80 dark:border-purple-500/20 flex flex-col justify-between gap-5 min-w-0">
               <div class="space-y-3.5">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-2xl bg-pink-500/15 text-pink-500 flex items-center justify-center font-extrabold shrink-0">
@@ -2563,7 +2703,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                   ` : `
                     <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
                       ${matchingTriggers.map(t => `
-                        <div class="p-2.5 rounded-xl bg-white dark:bg-pastel-darkCard border border-pink-200/60 dark:border-purple-500/15 space-y-1">
+                        <div class="p-2.5 rounded-xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/60 dark:border-purple-500/15 space-y-1">
                           <div class="flex items-center justify-between gap-1.5">
                             <span class="text-[10px] font-mono font-bold text-purple-500 truncate">${escapeHTML(t.topic || t.stepLabel)}</span>
                             <button type="button" onclick="copyToClipboard('${escapeHTML(t.rule).replace(/'/g, "\\'")}', 'Dica copiada!')" class="text-[10px] font-semibold text-neutral-400 hover:text-pink-500 shrink-0">
@@ -2622,7 +2762,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               const hasReinforcement = (step.reinforcement || 0) > 0;
 
               return `
-                <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border ${hasReinforcement ? 'border-rose-400/50' : 'border-pink-200/70 dark:border-purple-500/20'} space-y-4">
+                <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border ${hasReinforcement ? 'border-rose-400/50' : 'border-pink-200/70 dark:border-purple-500/20'} space-y-4">
                   <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="flex items-start gap-3.5 min-w-0">
                       <div class="w-9 h-9 rounded-full ${hasReinforcement ? 'bg-rose-500 text-white' : 'bg-gradient-to-br from-pink-500 to-purple-500 text-white'} font-mono font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
@@ -2673,7 +2813,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                         <span class="font-mono font-bold">${done} / ${totalQuota} ex. (${step.baseQuota} base + ${step.reinforcement} reforço)</span>
                       </div>
                       <div class="w-full h-2 rounded-full bg-pink-200/60 dark:bg-neutral-800 overflow-hidden">
-                        <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-purple-500 transition-all duration-300" style="width: ${pct}%"></div>
+                        <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-pink-400 to-purple-400 transition-all duration-300" style="width: ${pct}%"></div>
                       </div>
                     </div>
 
@@ -2709,7 +2849,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Spaced Repetition Queue -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-base font-extrabold">Fila de Revisão Espaçada (D+2 → D+7 → D+21)</h2>
@@ -2751,7 +2891,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
 
           <!-- 1-Line Trigger Library -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">Biblioteca de Gatilhos de 1 Linha (${state.triggers.length})</h2>
               ${state.triggers.length === 0 ? `
                 <p class="text-sm text-neutral-500 dark:text-neutral-400">Seus gatilhos de autoexplicação salvos durante as listas ou adicionados ao lado aparecerão aqui.</p>
@@ -2775,7 +2915,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
               `}
             </div>
 
-            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+            <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
               <h2 class="text-base font-extrabold">+ Novo Gatilho de 1 Linha</h2>
               <form onsubmit="addTriggerManual(event)" class="space-y-3">
                 <div>
@@ -2826,7 +2966,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Backup & Reset Controls -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="min-w-0">
                 <h2 class="text-base font-extrabold">Sincronização & Segurança dos Seus Dados</h2>
@@ -2850,7 +2990,7 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
           </div>
 
           <!-- Grouped Lists History -->
-          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-[#fffdfc] dark:bg-pastel-darkCard border border-pink-200/70 dark:border-purple-500/20 space-y-4">
             <h2 class="text-base font-extrabold">Listas & Registros Salvos (${state.exercises.length} questões)</h2>
             ${groupList.length === 0 ? `
               <p class="text-sm text-neutral-500 dark:text-neutral-400">Nenhum exercício registrado no banco ainda.</p>
@@ -2865,14 +3005,14 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                           <span class="text-xs font-bold text-pink-500">${escapeHTML(grp.subjectName)}</span>
                           <h3 class="font-extrabold text-sm break-words">${escapeHTML(grp.listTitle)}</h3>
                         </div>
-                        <button onclick="deleteExerciseGroup('${encodeURIComponent(grp.listTitle)}', '${encodeURIComponent(grp.subjectName)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">
+                        <button onclick="deleteExerciseGroup('${encodeURIComponent(grp.listTitle).replace(/'/g, "%27")}', '${encodeURIComponent(grp.subjectName).replace(/'/g, "%27")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">
                           ${pendingDeleteKey === delGrpKey ? 'Clique p/ confirmar' : 'Excluir Lista Inteira'}
                         </button>
                       </div>
 
                       <div class="space-y-2">
                         ${grp.items.map(item => `
-                          <div class="p-3 rounded-xl bg-white dark:bg-pastel-darkCard flex flex-wrap items-center justify-between gap-3 text-xs">
+                          <div class="p-3 rounded-xl bg-[#fffdfc] dark:bg-pastel-darkCard flex flex-wrap items-center justify-between gap-3 text-xs">
                             <div class="min-w-0 flex-1 space-y-1">
                               <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-mono font-bold px-2 py-0.5 rounded bg-purple-500/15 text-purple-500">${escapeHTML(item.code)}</span>
