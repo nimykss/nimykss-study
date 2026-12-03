@@ -101,7 +101,7 @@
       </div>
       <div class="min-w-0">
         <div class="font-extrabold text-base tracking-tight leading-tight">Nimykss</div>
-        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.3</span></div>
+        <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">Study Lab • <span class="font-mono">v2.9.4</span></div>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
@@ -121,7 +121,7 @@
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-lg tracking-tight leading-none">Nimykss</div>
-          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.3</span></div>
+          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1">Study Lab • <span class="font-mono text-[11px]">v2.9.4</span></div>
         </div>
       </div>
 
@@ -213,7 +213,7 @@
     // =========================================================================
     // 1. CONSTANTS, VERSIONING & DEFAULT CLEAN SCHEMA
     // =========================================================================
-    const APP_VERSION = 'v2.9.3';
+    const APP_VERSION = 'v2.9.4';
     const STORAGE_KEY = 'nimykss_study_lab_db';
     const LEGACY_KEYS = ['nimykss_active_ecosystem_v2', 'nimykss_active_ecosystem_v1'];
 
@@ -300,7 +300,7 @@
 
     function createEmptyState() {
       return {
-        schemaVersion: 2.93,
+        schemaVersion: 2.94,
         theme: 'dark',
         activeTab: 'dashboard',
         selectedSubjectId: null,
@@ -346,7 +346,7 @@
         const merged = {
           ...base,
           ...parsed,
-          schemaVersion: 2.93,
+          schemaVersion: 2.94,
           subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
           exams: Array.isArray(parsed.exams) ? parsed.exams : [],
           exercises: Array.isArray(parsed.exercises) ? parsed.exercises : [],
@@ -476,9 +476,62 @@
     function normalizeLatexText(raw) {
       if (!raw) return '';
       let txt = String(raw);
+      // Fix double-escaped backslashes from JSON/NotebookLM exports
       txt = txt.replace(/\\\\([a-zA-Z]+)/g, '\\$1');
-      txt = txt.replace(/\\\\([{}\[\]()])/g, '\\$1');
+      txt = txt.replace(/\\\\([{}\[\]()|])/g, '\\$1');
+      // Normalize \( ... \) to $ ... $ for consistent KaTeX parsing
+      txt = txt.replace(/\\\((.+?)\\\)/gs, (_, inner) => `$${inner}$`);
+      txt = txt.replace(/\\\[(.+?)\\\]/gs, (_, inner) => `$$${inner}$$`);
       return txt;
+    }
+
+    function splitPipesOutsideMath(str) {
+      const cols = [];
+      let current = '';
+      let inSingleDollar = false;
+      let inDoubleDollar = false;
+      let parenMathDepth = 0;
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const next = str[i + 1] || '';
+        const prev = i > 0 ? str[i - 1] : '';
+
+        if (ch === '\\' && next === '(') {
+          parenMathDepth++;
+          current += '\\(';
+          i++;
+          continue;
+        }
+        if (ch === '\\' && next === ')') {
+          parenMathDepth = Math.max(0, parenMathDepth - 1);
+          current += '\\)';
+          i++;
+          continue;
+        }
+        if (ch === '$' && prev !== '\\') {
+          if (next === '$' && !inSingleDollar) {
+            inDoubleDollar = !inDoubleDollar;
+            current += '$$';
+            i++;
+            continue;
+          } else if (!inDoubleDollar) {
+            inSingleDollar = !inSingleDollar;
+            current += '$';
+            continue;
+          }
+        }
+
+        const insideMath = inSingleDollar || inDoubleDollar || parenMathDepth > 0;
+        if (ch === '|' && !insideMath) {
+          cols.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      cols.push(current.trim());
+      return cols;
     }
 
     function triggerMathRender() {
@@ -637,7 +690,7 @@
 
       for (let idx = 0; idx < rawRecords.length; idx++) {
         let rec = rawRecords[idx].replace(/^\|+\s*/, '').replace(/\s*\|+$/, '').trim();
-        const parts = rec.split('|').map(p => p.trim());
+        const parts = splitPipesOutsideMath(rec);
 
         let qCode = `Q${idx + 1}`;
         let topic = 'Geral';
@@ -657,9 +710,15 @@
 
           const remaining = parts.slice(3);
           const stmtChunks = [];
+          const solChunks = [];
+          let inSolutionSection = false;
 
           for (const col of remaining) {
             const cleanCol = col.replace(/^\*+|\*+$/g, '').trim();
+            if (inSolutionSection) {
+              if (cleanCol) solChunks.push(cleanCol);
+              continue;
+            }
             const pesoMatch = cleanCol.match(/^peso\s*:\s*([\d.,]+)/i);
             const gabMatch = cleanCol.match(/^(?:gabarito|resolu[cç][aã]o|solu[cç][aã]o|resposta)\s*:?\s*(.+)/is);
             if (pesoMatch) {
@@ -669,12 +728,14 @@
                 hasExplicitWeight = true;
               }
             } else if (gabMatch) {
-              solution = gabMatch[1].replace(/^\*+/, '').trim();
+              inSolutionSection = true;
+              solChunks.push(gabMatch[1].replace(/^\*+/, '').trim());
             } else {
               const inlineGab = col.split(/\*{0,2}(?:Gabarito|Resolu[cç][aã]o|Solu[cç][aã]o|Resposta)\s*:\*{0,2}\s*/i);
               let mainCol = inlineGab[0].trim();
               if (inlineGab.length > 1) {
-                solution = inlineGab.slice(1).join(' ').trim();
+                inSolutionSection = true;
+                solChunks.push(inlineGab.slice(1).join(' ').trim());
               }
               const inlinePeso = mainCol.match(/\bpeso\s*:\s*([\d.,]+)\b/i);
               if (inlinePeso) {
@@ -689,7 +750,8 @@
             }
           }
 
-          statement = stmtChunks.join(' | ').trim() || parts[3] || '';
+          statement = stmtChunks.join(' ').trim() || parts[3] || '';
+          solution = solChunks.join(' ').trim();
         }
 
         const alreadySubitem = /q\d+[a-z]$/i.test(qCode);
@@ -753,7 +815,7 @@
 REGRAS ESTRITAS DE FORMATAÇÃO (SIGA EXATAMENTE):
 1. Retorne APENAS as linhas das questões, UMA POR LINHA (com quebra de linha real entre elas), SEM tabelas Markdown, SEM introduções e SEM textos antes ou depois.
 2. NUNCA coloque (a), (b), (c) juntos na mesma linha! Crie uma linha separada para cada subitem (Q1a, Q1b, Q2a, Q2b...), dividindo o peso para a soma dar 10.0.
-3. TODA linha DEVE incluir obrigatoriamente a 6ª coluna "Gabarito:" com a resolução passo a passo comentada em LaTeX ($...$). Siga exatamente este modelo:
+3. Em fórmulas com módulo/valor absoluto, escreva $\lvert x \rvert$ em vez de barras verticais $|x|$ para não confundir o separador de colunas. TODA linha DEVE incluir obrigatoriamente a 6ª coluna "Gabarito:" com a resolução passo a passo comentada em LaTeX ($...$). Siga exatamente este modelo:
 Q1a | Funções e Domínio | funcoes | peso: 1.0 | Determine o domínio maximal de $f(x) = \\sqrt{\\ln(2x - 4)}$. | Gabarito: Passo 1: Exigir $2x - 4 > 0 \\implies x > 2$. Passo 2: Exigir $\\ln(2x - 4) \\ge 0 \\implies 2x - 4 \\ge 1 \\implies x \\ge \\frac{5}{2}$. Resposta final: $D(f) = [\\frac{5}{2}, +\\infty)$.
 Q1b | Equação Exponencial | potenciacao | peso: 1.0 | Resolva em $\\mathbb{R}$ a equação $4^x - 5 \\cdot 2^{x+1} + 16 = 0$. | Gabarito: Passo 1: Reescrever como $(2^x)^2 - 10 \\cdot 2^x + 16 = 0$. Passo 2: Fazer $y = 2^x \\implies y^2 - 10y + 16 = 0 \\implies y = 2$ ou $y = 8$. Resposta final: $S = \\{1, 3\\}$.
 
@@ -801,28 +863,36 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       const itemStepObj = state.trackSteps.find(s => s.id === item.stepId);
       const normItemStep = itemStepObj ? normalizeCompareStr(itemStepObj.shortLabel) : '';
 
-      return state.triggers.filter(t => {
+      const scored = [];
+      for (const t of state.triggers) {
         const normTrgTopic = normalizeCompareStr(t.topic);
         const normTrgStep = normalizeCompareStr(t.stepLabel);
+        let score = 0;
 
-        // 1. Match by question topic tag (exact, substring, or shared word stem e.g. equacao/equacoes, exponencial/exponenciais)
         if (normItemTopic && normTrgTopic && normTrgTopic !== 'geral') {
-          if (normItemTopic.includes(normTrgTopic) || normTrgTopic.includes(normItemTopic)) {
-            return true;
-          }
-          const trgStems = getStems(normTrgTopic);
-          if (itemStems.some(st => trgStems.includes(st))) {
-            return true;
+          if (normItemTopic === normTrgTopic) {
+            score = 3;
+          } else if (normItemTopic.includes(normTrgTopic) || normTrgTopic.includes(normItemTopic)) {
+            score = 2;
+          } else {
+            const trgStems = getStems(normTrgTopic);
+            if (itemStems.some(st => trgStems.includes(st))) {
+              score = 2;
+            }
           }
         }
 
-        // 2. Match triggers created manually in Strategy tab for this base step
-        if (normTrgTopic && normTrgTopic === normTrgStep && normItemStep && normTrgStep === normItemStep) {
-          return true;
+        if (score === 0 && normItemStep && normTrgStep && (normTrgStep === normItemStep || normTrgStep.includes(normItemStep))) {
+          score = 1;
         }
 
-        return false;
-      });
+        if (score > 0) {
+          scored.push({ trigger: t, score });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.map(s => s.trigger);
     }
 
     // =========================================================================
@@ -1110,6 +1180,30 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
       sessionUI.triggerNote = sess.items[idx].triggerNote || '';
       saveState();
       render();
+    }
+
+    function skipCurrentQuestion() {
+      const sess = getActiveSession();
+      if (!sess || sess.items.length <= 1) {
+        showToast('Não há outra questão para pular.', 'info');
+        return;
+      }
+      const total = sess.items.length;
+      // Find next unanswered question wrapping around; fallback to next index
+      let targetIdx = -1;
+      for (let offset = 1; offset < total; offset++) {
+        const candidate = (sess.currentIndex + offset) % total;
+        if (!sess.items[candidate].status) {
+          targetIdx = candidate;
+          break;
+        }
+      }
+      if (targetIdx === -1) {
+        targetIdx = (sess.currentIndex + 1) % total;
+      }
+      const skippedCode = sess.items[sess.currentIndex].code;
+      setActiveQuestionIndex(targetIdx);
+      showToast(`Questão ${skippedCode} pulada — você pode voltar nela depois.`, 'info');
     }
 
     function updateCurrentItemWeight(val) {
@@ -2295,6 +2389,11 @@ Gere 5 exercícios progressivos (do básico ao nível de prova de Cálculo/Bases
                     <span>Peso:</span>
                     <input type="number" step="0.5" min="0.1" value="${item.weight}" onchange="updateCurrentItemWeight(this.value)" class="w-12 bg-transparent font-bold text-right focus:outline-none" />
                   </div>
+                  ${sess.items.length > 1 ? `
+                    <button type="button" onclick="skipCurrentQuestion()" class="px-3 py-1 rounded-xl text-xs font-bold bg-pastel-lightSub dark:bg-pastel-darkElevated border border-pink-200/70 dark:border-purple-500/20 text-neutral-600 dark:text-neutral-300 hover:border-pink-400 hover:text-pink-500 transition">
+                      Pular Questão →
+                    </button>
+                  ` : ''}
                 </div>
               </div>
 
